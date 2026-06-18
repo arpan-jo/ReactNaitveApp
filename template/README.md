@@ -1,6 +1,6 @@
 # React Native CLI Template (MVVM + MST + MMKV + i18n + Paper + Forms)
 
-A professional, ready-to-use React Native CLI template configured with a **purely functional architecture** (Custom Hooks for ViewModels and plain observable structures), **MobX-State-Tree (MST)** for state management, **MMKV** for secure storage, **Axios** for API queries, **i18next** for localization, **React Hook Form** for validation, and a set of **24 custom reusable UI components** built on **React Native Paper** (Material Design MD3).
+A professional, ready-to-use React Native CLI template configured with a **purely functional architecture** (Custom Hooks for ViewModels and plain observable structures), **MobX-State-Tree (MST)** for state management, **MMKV** for secure storage, **Axios** for API queries, **i18next** for localization, **React Hook Form** for validation, and a set of **26 custom reusable UI components** built on **React Native Paper** (Material Design MD3).
 
 ---
 
@@ -21,8 +21,8 @@ react-native-template/
 │       ├── assets/
 │       │   ├── fonts/            # Inter static font files (.ttf)
 │       │   └── locales/          # Localization translations (en.json & bn.json)
-│       ├── components/           # 21 custom reusable UI components
-│       ├── navigation/           # Navigation setups (Drawer, Tabs, Stack)
+│       ├── components/           # 26 custom reusable UI components
+│       ├── navigation/           # Navigation setups (Drawer, Bottom Tabs, Material Top Tabs, Stack)
 │       ├── network/              # Axios client config and endpoints
 │       ├── store/                # MobX-State-Tree models & MMKV snapshots
 │       ├── screens/              # Screen-wise nested Views & ViewModel Hooks
@@ -51,7 +51,7 @@ This template separates logic from presentation using the **MVVM (Model-View-Vie
 
 ## 💎 Custom Reusable Components Reference
 
-Here is a reference of all **24 custom components** located in `src/components/`:
+Here is a reference of all **26 custom components** located in `src/components/`:
 
 ### 1. `CustomButton`
 Wraps React Native Paper's `Button` with default Inter fonts and loading states.
@@ -193,7 +193,31 @@ A custom modal drawer slide-up component.
     *   `onClose: () => void`
     *   `children: React.ReactNode`
 
-### 15. `CustomChip`
+### 15. `CustomDropdown`
+A dropdown select menu wrapping React Native Paper's `Menu` and `TextInput` components.
+*   **Props:**
+    *   `label: string`
+    *   `items: DropdownItem[]` (array of objects with `label` and `value`)
+    *   `value: string | ''`
+    *   `onValueChange: (value: string) => void`
+    *   `placeholder?: string`
+    *   `error?: string`
+    *   `disabled?: boolean`
+    *   `style?: ViewStyle`
+*   **Usage:**
+    ```tsx
+    <CustomDropdown
+      label="Priority"
+      value={priority}
+      onValueChange={setPriority}
+      items={[
+        { label: 'Low', value: 'low' },
+        { label: 'High', value: 'high' },
+      ]}
+    />
+    ```
+
+### 16. `CustomChip`
 Chip tag container.
 *   **Props:**
     *   `children: React.ReactNode`
@@ -201,25 +225,25 @@ Chip tag container.
     *   `onPress?: () => void`
     *   `onClose?: () => void`
 
-### 16. `CustomProgressBar`
+### 17. `CustomProgressBar`
 Horizontal progress indicator.
 *   **Props:**
     *   `progress: number` (value from `0` to `1`)
     *   `label?: string`
 
-### 17. `CustomDivider`
+### 18. `CustomDivider`
 Consistent spacing divider.
 *   **Props:**
     *   `marginVertical?: number` (default: `12`)
 
-### 18. `CustomSearchbar`
+### 19. `CustomSearchbar`
 Clean text Searchbar.
 *   **Props:**
     *   `value: string`
     *   `onChangeText: (text: string) => void`
     *   `placeholder?: string`
 
-### 19. `CustomFilePicker`
+### 20. `CustomFilePicker`
 Pick single/multiple documents utilizing `@react-native-documents/picker`.
 *   **Props:**
     *   `onFilePicked: (files: PickedFile[]) => void`
@@ -227,7 +251,7 @@ Pick single/multiple documents utilizing `@react-native-documents/picker`.
     *   `allowedTypes?: string[]` (e.g. `['application/pdf']`)
     *   `label?: string`
 
-### 20. `CustomFormInput`
+### 21. `CustomFormInput`
 Controlled text input component wrapper that integrates `CustomInput` with React Hook Form.
 *   **Props:**
     *   `name: string` (RHF register key)
@@ -240,7 +264,7 @@ Controlled text input component wrapper that integrates `CustomInput` with React
     *   `rightIcon?: string`
     *   `disabled?: boolean`
 
-### 21. `CustomFormSwitch`
+### 22. `CustomFormSwitch`
 Controlled switch component wrapper that integrates `CustomSwitch` with React Hook Form.
 *   **Props:**
     *   `name: string` (RHF register key)
@@ -249,7 +273,32 @@ Controlled switch component wrapper that integrates `CustomSwitch` with React Ho
     *   `label: string`
     *   `disabled?: boolean`
 
-### 22. `CustomFormFilePicker`
+### 23. `CustomFormDropdown`
+Controlled dropdown select component wrapper that integrates `CustomDropdown` with React Hook Form.
+*   **Props:**
+    *   `name: string` (RHF register key)
+    *   `control: Control<any>` (RHF control context)
+    *   `rules?: RegisterOptions` (validation constraints)
+    *   `defaultValue?: string`
+    *   `label: string`
+    *   `items: DropdownItem[]`
+    *   `placeholder?: string`
+    *   `disabled?: boolean`
+    *   `style?: ViewStyle`
+*   **Usage:**
+    ```tsx
+    <CustomFormDropdown
+      name="priority"
+      control={control}
+      label="Priority"
+      items={[
+        { label: 'Low', value: 'low' },
+        { label: 'High', value: 'high' },
+      ]}
+    />
+    ```
+
+### 24. `CustomFormFilePicker`
 Controlled document picker component wrapper that integrates `CustomFilePicker` with React Hook Form, exposing errors via Paper's `HelperText`.
 *   **Props:**
     *   `name: string` (RHF register key)
@@ -259,7 +308,7 @@ Controlled document picker component wrapper that integrates `CustomFilePicker` 
     *   `allowedTypes?: string[]`
     *   `label?: string`
 
-### 23. `Row` & 24. `Col` (Grid System)
+### 25. `Row` & 26. `Col` (Grid System)
 Grid systems built for flex partitioning.
 *   **Row Props:**
     *   `alignItems?: 'flex-start' | 'flex-end' | 'center' | 'stretch'`

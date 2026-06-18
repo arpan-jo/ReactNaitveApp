@@ -15,6 +15,7 @@ import { CustomListItem } from "../../components/CustomListItem";
 import { CustomBottomSheet } from "../../components/CustomBottomSheet";
 import { CustomButton } from "../../components/CustomButton";
 import { CustomFilePicker } from "../../components/CustomFilePicker";
+import { CustomDropdown } from "../../components/CustomDropdown";
 import Row from "../../components/Row";
 import Col from "../../components/Col";
 import { fontFamilies } from "../../theme/typography";
@@ -28,6 +29,8 @@ export const DashboardScreen = observer(() => {
   const [selectedChip, setSelectedChip] = useState("All");
   const [switchValue, setSwitchValue] = useState(true);
   const [showBottomSheet, setShowBottomSheet] = useState(false);
+  const [selectedPriority, setSelectedPriority] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
 
   return (
     <SafeAreaView
@@ -138,6 +141,38 @@ export const DashboardScreen = observer(() => {
             onPress={() => console.log("Item pressed")}
           />
         </View>
+
+        {/* Custom Dropdown Demo */}
+        <Text
+          variant="titleMedium"
+          style={[styles.subtitle, { marginTop: 16 }]}
+        >
+          Dropdown Select
+        </Text>
+        <CustomDropdown
+          label="Priority"
+          value={selectedPriority}
+          onValueChange={setSelectedPriority}
+          placeholder="Select priority"
+          items={[
+            { label: 'Low', value: 'low' },
+            { label: 'Medium', value: 'medium' },
+            { label: 'High', value: 'high' },
+            { label: 'Critical', value: 'critical' },
+          ]}
+        />
+        <CustomDropdown
+          label="Category"
+          value={selectedCategory}
+          onValueChange={setSelectedCategory}
+          placeholder="Select category"
+          items={[
+            { label: 'Bug Report', value: 'bug' },
+            { label: 'Feature Request', value: 'feature' },
+            { label: 'Documentation', value: 'docs' },
+            { label: 'Performance', value: 'perf' },
+          ]}
+        />
 
         {/* Custom File Picker Demo */}
         <Text
