@@ -25,7 +25,7 @@ export const HomeScreen = observer(() => {
 
   useEffect(() => {
     viewModel.fetchPosts();
-  }, [viewModel]);
+  }, [viewModel.fetchPosts]);
 
   // Filter posts based on search query
   const filteredPosts = viewModel.posts.filter((post) =>

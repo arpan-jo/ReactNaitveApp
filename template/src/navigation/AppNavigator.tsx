@@ -11,23 +11,26 @@ const linking = {
   prefixes: [
     'ReactNativeApp://',
     'https://ReactNativeApp.com',
-    'http://ReactNativeApp.com',
   ],
   config: {
     screens: {
       // Unauthenticated screen
       Login: 'login',
 
-      // Authenticated nested drawer screens
-      MainTabs: {
-        path: 'main',
+      // Authenticated screens nested inside DrawerNavigator
+      DrawerNavigator: {
         screens: {
-          HomeTab: 'home',
-          DashboardTab: 'dashboard',
+          MainTabs: {
+            path: 'main',
+            screens: {
+              HomeTab: 'home',
+              DashboardTab: 'dashboard',
+            },
+          },
+          Profile: 'profile',
+          Settings: 'settings',
         },
       },
-      Profile: 'profile',
-      Settings: 'settings',
     },
   },
 };

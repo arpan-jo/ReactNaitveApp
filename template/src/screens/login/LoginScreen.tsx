@@ -18,8 +18,8 @@ export const LoginScreen = observer(() => {
   const [showErrorDialog, setShowErrorDialog] = useState(false);
 
   const handleLogin = async () => {
-    const success = await viewModel.submitLogin();
-    if (!success && viewModel.errorMessage) {
+    const error = await viewModel.submitLogin();
+    if (error) {
       setShowErrorDialog(true);
     }
   };

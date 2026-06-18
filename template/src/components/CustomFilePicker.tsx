@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { StyleSheet, View, ViewStyle } from 'react-native';
-import { List, IconButton, useTheme, Button } from 'react-native-paper';
-import { pick } from '@react-native-documents/picker';
+import { List, IconButton, useTheme, Button, HelperText } from 'react-native-paper';
+import { pick, errorCodes, isErrorWithCode } from '@react-native-documents/picker';
 import { fontFamilies } from '../theme/typography';
 
 interface PickedFile {
@@ -28,8 +28,10 @@ export const CustomFilePicker: React.FC<CustomFilePickerProps> = ({
 }) => {
   const theme = useTheme();
   const [selectedFiles, setSelectedFiles] = useState<PickedFile[]>([]);
+  const [pickError, setPickError] = useState<string | null>(null);
 
   const handlePickFile = async () => {
+    setPickError(null);
     try {
       const results = await pick({
         allowMultiSelection,
@@ -47,7 +49,14 @@ export const CustomFilePicker: React.FC<CustomFilePickerProps> = ({
       setSelectedFiles(formattedResults);
       onFilePicked(formattedResults);
     } catch (err) {
-      // User cancelled selection or error occurred
+      if (isErrorWithCode(err) && err.code === errorCodes.OPERATION_CANCELED) {
+        // User dismissed the picker — not an error
+        return;
+      }
+      if (__DEV__) {
+        console.warn('[CustomFilePicker] File pick failed:', err);
+      }
+      setPickError('Failed to pick file. Please try again.');
     }
   };
 
@@ -81,6 +90,9 @@ export const CustomFilePicker: React.FC<CustomFilePickerProps> = ({
       >
         {label}
       </Button>
+      <HelperText type="error" visible={!!pickError}>
+        {pickError}
+      </HelperText>
 
       {selectedFiles.length > 0 && (
         <View style={[styles.list, { backgroundColor: theme.colors.surfaceVariant }]}>

@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyleSheet, TextStyle } from 'react-native';
-import { Appbar } from 'react-native-paper';
+import { StyleSheet, View, TextStyle } from 'react-native';
+import { Appbar, Text } from 'react-native-paper';
 import { fontFamilies } from '../theme/typography';
 
 interface CustomHeaderProps {
@@ -25,10 +25,17 @@ export const CustomHeader: React.FC<CustomHeaderProps> = ({
       {onBackPress && <Appbar.BackAction onPress={onBackPress} />}
       {onMenuPress && <Appbar.Action icon="menu" onPress={onMenuPress} />}
       <Appbar.Content
-        title={title}
-        subtitle={subtitle}
-        titleStyle={[styles.title, titleStyle]}
-        subtitleStyle={styles.subtitle}
+        title={
+          subtitle ? (
+            <View>
+              <Text style={[styles.title, titleStyle]}>{title}</Text>
+              <Text style={styles.subtitle}>{subtitle}</Text>
+            </View>
+          ) : (
+            title
+          )
+        }
+        titleStyle={subtitle ? undefined : [styles.title, titleStyle]}
       />
       {actions?.map((action, index) => (
         <Appbar.Action key={index} icon={action.icon} onPress={action.onPress} />
