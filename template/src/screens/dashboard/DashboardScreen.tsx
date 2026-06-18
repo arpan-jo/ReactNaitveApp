@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { StyleSheet, View, ScrollView, SafeAreaView } from "react-native";
+import { StyleSheet, View, ScrollView } from "react-native";
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text, useTheme, Card } from "react-native-paper";
 import { observer } from "mobx-react-lite";
 import { DrawerNavigationProp } from "@react-navigation/drawer";
