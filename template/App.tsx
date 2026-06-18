@@ -19,8 +19,9 @@ const AppContent = observer(() => {
   return (
     <PaperProvider theme={theme}>
       <StatusBar
+        translucent
+        backgroundColor="transparent"
         barStyle={themeStore.isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={theme.colors.elevation.level2}
       />
       <AppNavigator />
     </PaperProvider>

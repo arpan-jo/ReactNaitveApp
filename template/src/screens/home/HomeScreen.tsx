@@ -43,7 +43,7 @@ export const HomeScreen = observer(() => {
   );
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={[styles.container, { backgroundColor: theme.colors.background }]}>
       <CustomHeader
         title={t('home.title')}
         onMenuPress={() => navigation.openDrawer()}

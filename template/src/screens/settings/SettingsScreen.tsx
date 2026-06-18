@@ -20,7 +20,7 @@ export const SettingsScreen = observer(() => {
   const navigation = useNavigation<DrawerNavigationProp<DrawerParamList>>();
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={[styles.container, { backgroundColor: theme.colors.background }]}>
       <CustomHeader
         title={t('settings.title')}
         onMenuPress={() => navigation.openDrawer()}

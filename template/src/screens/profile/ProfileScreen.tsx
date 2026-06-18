@@ -23,7 +23,7 @@ export const ProfileScreen = observer(() => {
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={[styles.container, { backgroundColor: theme.colors.background }]}>
       <CustomHeader
         title={t('profile.title')}
         onMenuPress={() => navigation.openDrawer()}

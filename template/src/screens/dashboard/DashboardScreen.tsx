@@ -31,6 +31,7 @@ export const DashboardScreen = observer(() => {
 
   return (
     <SafeAreaView
+      edges={['bottom', 'left', 'right']}
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
       <CustomHeader
