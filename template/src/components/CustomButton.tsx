@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { StyleSheet, ViewStyle, TextStyle } from 'react-native';
 import { Button } from 'react-native-paper';
 import { fontFamilies } from '../theme/typography';
@@ -12,9 +12,11 @@ interface CustomButtonProps {
   children: React.ReactNode;
   style?: ViewStyle;
   labelStyle?: TextStyle;
+  buttonColor?: string;
+  textColor?: string;
 }
 
-export const CustomButton: React.FC<CustomButtonProps> = ({
+export const CustomButton = memo<CustomButtonProps>(function CustomButton({
   mode = 'contained',
   onPress,
   loading = false,
@@ -23,7 +25,9 @@ export const CustomButton: React.FC<CustomButtonProps> = ({
   children,
   style,
   labelStyle,
-}) => {
+  buttonColor,
+  textColor,
+}) {
   return (
     <Button
       mode={mode}
@@ -33,11 +37,13 @@ export const CustomButton: React.FC<CustomButtonProps> = ({
       icon={icon}
       style={[styles.button, style]}
       labelStyle={[styles.label, labelStyle]}
+      buttonColor={buttonColor}
+      textColor={textColor}
     >
       {children}
     </Button>
   );
-};
+});
 
 const styles = StyleSheet.create({
   button: {

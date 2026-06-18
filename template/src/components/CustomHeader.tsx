@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { StyleSheet, View, TextStyle } from 'react-native';
 import { Appbar, Text } from 'react-native-paper';
 import { fontFamilies } from '../theme/typography';
@@ -12,14 +12,14 @@ interface CustomHeaderProps {
   titleStyle?: TextStyle;
 }
 
-export const CustomHeader: React.FC<CustomHeaderProps> = ({
+export const CustomHeader = memo<CustomHeaderProps>(function CustomHeader({
   title,
   subtitle,
   onBackPress,
   onMenuPress,
   actions,
   titleStyle,
-}) => {
+}) {
   return (
     <Appbar.Header style={styles.header}>
       {onBackPress && <Appbar.BackAction onPress={onBackPress} />}
@@ -42,7 +42,7 @@ export const CustomHeader: React.FC<CustomHeaderProps> = ({
       ))}
     </Appbar.Header>
   );
-};
+});
 
 const styles = StyleSheet.create({
   header: {

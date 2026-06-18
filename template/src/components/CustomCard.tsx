@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { StyleSheet, ViewStyle } from 'react-native';
 import { Card, Text, useTheme } from 'react-native-paper';
 import { fontFamilies } from '../theme/typography';
@@ -9,19 +9,21 @@ interface CustomCardProps {
   coverImage?: string;
   content?: string;
   actions?: React.ReactNode;
+  children?: React.ReactNode;
   onPress?: () => void;
   style?: ViewStyle;
 }
 
-export const CustomCard: React.FC<CustomCardProps> = ({
+export const CustomCard = memo<CustomCardProps>(function CustomCard({
   title,
   subtitle,
   coverImage,
   content,
   actions,
+  children,
   onPress,
   style,
-}) => {
+}) {
   const theme = useTheme();
 
   return (
@@ -41,11 +43,12 @@ export const CustomCard: React.FC<CustomCardProps> = ({
             {content}
           </Text>
         )}
+        {children}
       </Card.Content>
       {actions && <Card.Actions>{actions}</Card.Actions>}
     </Card>
   );
-};
+});
 
 const styles = StyleSheet.create({
   card: {

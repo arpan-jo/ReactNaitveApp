@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { memo, useState, useCallback, useMemo } from 'react';
 import { StyleSheet, View, ViewStyle } from 'react-native';
 import { List, IconButton, useTheme, Button, HelperText } from 'react-native-paper';
 import { pick, errorCodes, isErrorWithCode } from '@react-native-documents/picker';
@@ -19,18 +19,25 @@ interface CustomFilePickerProps {
   style?: ViewStyle;
 }
 
-export const CustomFilePicker: React.FC<CustomFilePickerProps> = ({
+const formatSize = (bytes?: number | null): string => {
+  if (!bytes) { return 'Unknown size'; }
+  const kb = bytes / 1024;
+  if (kb < 1024) { return `${kb.toFixed(1)} KB`; }
+  return `${(kb / 1024).toFixed(1)} MB`;
+};
+
+export const CustomFilePicker = memo<CustomFilePickerProps>(function CustomFilePicker({
   onFilePicked,
   allowMultiSelection = false,
   allowedTypes,
   label = 'Pick File',
   style,
-}) => {
+}) {
   const theme = useTheme();
   const [selectedFiles, setSelectedFiles] = useState<PickedFile[]>([]);
   const [pickError, setPickError] = useState<string | null>(null);
 
-  const handlePickFile = async () => {
+  const handlePickFile = useCallback(async () => {
     setPickError(null);
     try {
       const results = await pick({
@@ -39,45 +46,35 @@ export const CustomFilePicker: React.FC<CustomFilePickerProps> = ({
         mode: 'import',
       });
 
-      const formattedResults = results.map((file: any) => ({
+      const formatted: PickedFile[] = results.map((file: any) => ({
         uri: file.uri,
         name: file.name || 'Unnamed file',
         size: file.size || null,
         type: file.type || null,
       }));
 
-      setSelectedFiles(formattedResults);
-      onFilePicked(formattedResults);
+      setSelectedFiles(formatted);
+      onFilePicked(formatted);
     } catch (err) {
-      if (isErrorWithCode(err) && err.code === errorCodes.OPERATION_CANCELED) {
-        // User dismissed the picker — not an error
-        return;
-      }
-      if (__DEV__) {
-        console.warn('[CustomFilePicker] File pick failed:', err);
-      }
+      if (isErrorWithCode(err) && err.code === errorCodes.OPERATION_CANCELED) { return; }
+      if (__DEV__) { console.warn('[CustomFilePicker] File pick failed:', err); }
       setPickError('Failed to pick file. Please try again.');
     }
-  };
+  }, [allowMultiSelection, allowedTypes, onFilePicked]);
 
-  const handleRemoveFile = (index: number) => {
-    const updated = [...selectedFiles];
-    updated.splice(index, 1);
-    setSelectedFiles(updated);
-    onFilePicked(updated);
-  };
+  const handleRemoveFile = useCallback(
+    (index: number) => {
+      const updated = selectedFiles.filter((_, i) => i !== index);
+      setSelectedFiles(updated);
+      onFilePicked(updated);
+    },
+    [selectedFiles, onFilePicked],
+  );
 
-  const formatSize = (bytes?: number | null) => {
-    if (!bytes) {
-      return 'Unknown size';
-    }
-    const kb = bytes / 1024;
-    if (kb < 1024) {
-      return `${kb.toFixed(1)} KB`;
-    }
-    const mb = kb / 1024;
-    return `${mb.toFixed(1)} MB`;
-  };
+  const listStyle = useMemo(
+    () => [styles.list, { backgroundColor: theme.colors.surfaceVariant }],
+    [theme.colors.surfaceVariant],
+  );
 
   return (
     <View style={[styles.container, style]}>
@@ -95,7 +92,7 @@ export const CustomFilePicker: React.FC<CustomFilePickerProps> = ({
       </HelperText>
 
       {selectedFiles.length > 0 && (
-        <View style={[styles.list, { backgroundColor: theme.colors.surfaceVariant }]}>
+        <View style={listStyle}>
           {selectedFiles.map((file, index) => (
             <List.Item
               key={index}
@@ -118,7 +115,7 @@ export const CustomFilePicker: React.FC<CustomFilePickerProps> = ({
       )}
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   container: {
@@ -147,4 +144,5 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
 });
+
 export default CustomFilePicker;

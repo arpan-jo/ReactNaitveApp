@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text, Card, useTheme } from 'react-native-paper';
@@ -19,26 +19,42 @@ export const SettingsScreen = observer(() => {
   const { themeStore } = useStores();
   const navigation = useNavigation<DrawerNavigationProp<DrawerParamList>>();
 
+  const handleOpenDrawer = useCallback(() => navigation.openDrawer(), [navigation]);
+  const handleThemeChange = useCallback(
+    (val: boolean) => themeStore.setDarkMode(val),
+    [themeStore],
+  );
+
+  const containerStyle = useMemo(
+    () => [styles.container, { backgroundColor: theme.colors.background }],
+    [theme.colors.background],
+  );
+
+  const sectionTitleStyle = useMemo(
+    () => [styles.sectionTitle, { color: theme.colors.onSurface }],
+    [theme.colors.onSurface],
+  );
+
   return (
-    <SafeAreaView edges={['bottom', 'left', 'right']} style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={containerStyle}>
       <CustomHeader
         title={t('settings.title')}
-        onMenuPress={() => navigation.openDrawer()}
+        onMenuPress={handleOpenDrawer}
       />
 
       <View style={styles.content}>
-        <Text variant="titleLarge" style={[styles.sectionTitle, { color: theme.colors.onSurface }]}>
+        <Text variant="titleLarge" style={sectionTitleStyle}>
           {t('settings.themeSection')}
         </Text>
         <Card style={styles.card}>
           <CustomSwitch
             label={t('settings.themeDark')}
             value={themeStore.isDarkMode}
-            onValueChange={(val) => themeStore.setDarkMode(val)}
+            onValueChange={handleThemeChange}
           />
         </Card>
 
-        <Text variant="titleLarge" style={[styles.sectionTitle, { color: theme.colors.onSurface }]}>
+        <Text variant="titleLarge" style={sectionTitleStyle}>
           {t('settings.languageSection')}
         </Text>
         <Card style={styles.card}>
@@ -73,4 +89,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
 });
+
 export default SettingsScreen;

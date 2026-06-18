@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { StyleSheet, ViewStyle } from 'react-native';
 import { Chip } from 'react-native-paper';
 import { fontFamilies } from '../theme/typography';
@@ -12,14 +12,14 @@ interface CustomChipProps {
   style?: ViewStyle;
 }
 
-export const CustomChip: React.FC<CustomChipProps> = ({
+export const CustomChip = memo<CustomChipProps>(function CustomChip({
   children,
   selected = false,
   onPress,
   onClose,
   icon,
   style,
-}) => {
+}) {
   return (
     <Chip
       selected={selected}
@@ -32,7 +32,7 @@ export const CustomChip: React.FC<CustomChipProps> = ({
       {children}
     </Chip>
   );
-};
+});
 
 const styles = StyleSheet.create({
   chip: {

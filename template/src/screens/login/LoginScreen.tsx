@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { StyleSheet, View, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { Text, useTheme } from 'react-native-paper';
 import { observer } from 'mobx-react-lite';
@@ -17,17 +17,37 @@ export const LoginScreen = observer(() => {
   const viewModel = useLoginViewModel();
   const [showErrorDialog, setShowErrorDialog] = useState(false);
 
-  const handleLogin = async () => {
+  const handleLogin = useCallback(async () => {
     const error = await viewModel.submitLogin();
-    if (error) {
-      setShowErrorDialog(true);
-    }
-  };
+    if (error) { setShowErrorDialog(true); }
+  }, [viewModel.submitLogin]);
+
+  const handleDismissError = useCallback(() => setShowErrorDialog(false), []);
+
+  const containerStyle = useMemo(
+    () => [styles.container, { backgroundColor: theme.colors.background }],
+    [theme.colors.background],
+  );
+
+  const logoTextStyle = useMemo(
+    () => [styles.logoText, { color: theme.colors.primary }],
+    [theme.colors.primary],
+  );
+
+  const subtitleStyle = useMemo(
+    () => [styles.subtitle, { color: theme.colors.onSurfaceVariant }],
+    [theme.colors.onSurfaceVariant],
+  );
+
+  const langLabelStyle = useMemo(
+    () => [styles.langLabel, { color: theme.colors.outline }],
+    [theme.colors.outline],
+  );
 
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      style={containerStyle}
     >
       <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
         <View style={styles.headerActions}>
@@ -35,10 +55,10 @@ export const LoginScreen = observer(() => {
         </View>
 
         <View style={styles.logoContainer}>
-          <Text variant="displaySmall" style={[styles.logoText, { color: theme.colors.primary }]}>
+          <Text variant="displaySmall" style={logoTextStyle}>
             React Native Template
           </Text>
-          <Text variant="titleMedium" style={[styles.subtitle, { color: theme.colors.onSurfaceVariant }]}>
+          <Text variant="titleMedium" style={subtitleStyle}>
             {t('login.subtitle')}
           </Text>
         </View>
@@ -87,7 +107,7 @@ export const LoginScreen = observer(() => {
         </View>
 
         <View style={styles.languageSection}>
-          <Text variant="labelLarge" style={[styles.langLabel, { color: theme.colors.outline }]}>
+          <Text variant="labelLarge" style={langLabelStyle}>
             {t('settings.languageSection')}
           </Text>
           <CustomLanguageToggler />
@@ -98,8 +118,8 @@ export const LoginScreen = observer(() => {
         visible={showErrorDialog}
         title={t('login.errorTitle')}
         message={viewModel.errorMessage || ''}
-        onConfirm={() => setShowErrorDialog(false)}
-        onDismiss={() => setShowErrorDialog(false)}
+        onConfirm={handleDismissError}
+        onDismiss={handleDismissError}
         showCancel={false}
       />
     </KeyboardAvoidingView>

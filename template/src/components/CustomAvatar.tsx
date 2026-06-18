@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { ViewStyle, StyleSheet } from 'react-native';
 import { Avatar } from 'react-native-paper';
 
@@ -9,12 +9,12 @@ interface CustomAvatarProps {
   style?: ViewStyle;
 }
 
-export const CustomAvatar: React.FC<CustomAvatarProps> = ({
+export const CustomAvatar = memo<CustomAvatarProps>(function CustomAvatar({
   type = 'text',
   value,
   size = 40,
   style,
-}) => {
+}) {
   switch (type) {
     case 'image':
       return <Avatar.Image source={{ uri: value }} size={size} style={[styles.avatar, style]} />;
@@ -23,7 +23,7 @@ export const CustomAvatar: React.FC<CustomAvatarProps> = ({
     default:
       return <Avatar.Text label={value.substring(0, 2).toUpperCase()} size={size} style={[styles.avatar, style]} />;
   }
-};
+});
 
 const styles = StyleSheet.create({
   avatar: {

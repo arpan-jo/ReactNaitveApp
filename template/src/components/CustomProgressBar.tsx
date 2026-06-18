@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { StyleSheet, View, ViewStyle } from 'react-native';
 import { ProgressBar, Text, useTheme } from 'react-native-paper';
 import { fontFamilies } from '../theme/typography';
@@ -9,11 +9,11 @@ interface CustomProgressBarProps {
   style?: ViewStyle;
 }
 
-export const CustomProgressBar: React.FC<CustomProgressBarProps> = ({
+export const CustomProgressBar = memo<CustomProgressBarProps>(function CustomProgressBar({
   progress,
   label,
   style,
-}) => {
+}) {
   const theme = useTheme();
 
   return (
@@ -35,7 +35,7 @@ export const CustomProgressBar: React.FC<CustomProgressBarProps> = ({
       />
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   container: {

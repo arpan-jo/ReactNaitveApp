@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { StyleSheet, View, ViewStyle } from 'react-native';
 import { Menu, TextInput, HelperText, useTheme } from 'react-native-paper';
 import { fontFamilies } from '../theme/typography';
@@ -32,18 +32,49 @@ export function CustomDropdown<T extends string = string>({
   const [visible, setVisible] = useState(false);
   const theme = useTheme();
 
-  const selectedLabel = items.find(item => item.value === value)?.label ?? '';
+  const selectedLabel = useMemo(
+    () => items.find(item => item.value === value)?.label ?? '',
+    [items, value],
+  );
 
-  const open = () => {
-    if (!disabled) setVisible(true);
-  };
+  const menuContentStyle = useMemo(
+    () => [styles.menuContent, { backgroundColor: theme.colors.surface }],
+    [theme.colors.surface],
+  );
+
+  const open = useCallback(() => {
+    if (!disabled) { setVisible(true); }
+  }, [disabled]);
+
+  const close = useCallback(() => setVisible(false), []);
+
+  const menuItems = useMemo(
+    () =>
+      items.map(item => (
+        <Menu.Item
+          key={item.value}
+          title={item.label}
+          onPress={() => {
+            onValueChange(item.value);
+            setVisible(false);
+          }}
+          titleStyle={[
+            styles.menuItemTitle,
+            item.value === value && { color: theme.colors.primary },
+          ]}
+          trailingIcon={item.value === value ? 'check' : undefined}
+        />
+      )),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [items, value, onValueChange, theme.colors.primary],
+  );
 
   return (
     <View style={[styles.container, style]}>
       <Menu
         visible={visible}
-        onDismiss={() => setVisible(false)}
-        contentStyle={[styles.menuContent, { backgroundColor: theme.colors.surface }]}
+        onDismiss={close}
+        contentStyle={menuContentStyle}
         anchor={
           <TextInput
             mode="outlined"
@@ -64,21 +95,7 @@ export function CustomDropdown<T extends string = string>({
           />
         }
       >
-        {items.map(item => (
-          <Menu.Item
-            key={item.value}
-            title={item.label}
-            onPress={() => {
-              onValueChange(item.value);
-              setVisible(false);
-            }}
-            titleStyle={[
-              styles.menuItemTitle,
-              item.value === value && { color: theme.colors.primary },
-            ]}
-            trailingIcon={item.value === value ? 'check' : undefined}
-          />
-        ))}
+        {menuItems}
       </Menu>
       <HelperText type="error" visible={!!error} style={styles.helper}>
         {error}

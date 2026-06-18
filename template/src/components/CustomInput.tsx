@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { memo, useState, useCallback } from 'react';
 import { StyleSheet, View, ViewStyle, TextStyle } from 'react-native';
 import { TextInput, HelperText } from 'react-native-paper';
 import { fontFamilies } from '../theme/typography';
@@ -20,7 +20,7 @@ interface CustomInputProps {
   disabled?: boolean;
 }
 
-export const CustomInput: React.FC<CustomInputProps> = ({
+export const CustomInput = memo<CustomInputProps>(function CustomInput({
   label,
   value,
   onChangeText,
@@ -35,15 +35,20 @@ export const CustomInput: React.FC<CustomInputProps> = ({
   style,
   inputStyle,
   disabled = false,
-}) => {
+}) {
   const [passwordVisible, setPasswordVisible] = useState(!secureTextEntry);
 
-  const getRightIcon = () => {
+  const togglePasswordVisibility = useCallback(
+    () => setPasswordVisible(prev => !prev),
+    [],
+  );
+
+  const rightAdornment = useCallback(() => {
     if (secureTextEntry) {
       return (
         <TextInput.Icon
           icon={passwordVisible ? 'eye-off' : 'eye'}
-          onPress={() => setPasswordVisible(!passwordVisible)}
+          onPress={togglePasswordVisibility}
         />
       );
     }
@@ -51,7 +56,12 @@ export const CustomInput: React.FC<CustomInputProps> = ({
       return <TextInput.Icon icon={rightIcon} onPress={onRightIconPress} />;
     }
     return null;
-  };
+  }, [secureTextEntry, passwordVisible, rightIcon, onRightIconPress, togglePasswordVisibility]);
+
+  const leftAdornment = useCallback(
+    () => (leftIcon ? <TextInput.Icon icon={leftIcon} /> : null),
+    [leftIcon],
+  );
 
   return (
     <View style={[styles.container, style]}>
@@ -66,8 +76,8 @@ export const CustomInput: React.FC<CustomInputProps> = ({
         disabled={disabled}
         mode="outlined"
         error={!!error}
-        left={leftIcon ? <TextInput.Icon icon={leftIcon} /> : null}
-        right={getRightIcon()}
+        left={leftIcon ? leftAdornment() : null}
+        right={rightAdornment()}
         style={[styles.input, inputStyle]}
       />
       <HelperText type="error" visible={!!error} style={styles.errorText}>
@@ -75,7 +85,7 @@ export const CustomInput: React.FC<CustomInputProps> = ({
       </HelperText>
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   container: {

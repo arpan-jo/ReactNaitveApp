@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { StyleSheet, ViewStyle } from 'react-native';
 import { FAB } from 'react-native-paper';
 
@@ -10,13 +10,13 @@ interface CustomFABProps {
   disabled?: boolean;
 }
 
-export const CustomFAB: React.FC<CustomFABProps> = ({
+export const CustomFAB = memo<CustomFABProps>(function CustomFAB({
   icon,
   onPress,
   label,
   style,
   disabled = false,
-}) => {
+}) {
   return (
     <FAB
       icon={icon}
@@ -26,7 +26,7 @@ export const CustomFAB: React.FC<CustomFABProps> = ({
       style={[styles.fab, style]}
     />
   );
-};
+});
 
 const styles = StyleSheet.create({
   fab: {

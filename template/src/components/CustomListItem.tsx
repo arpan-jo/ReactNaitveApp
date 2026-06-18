@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo, useCallback } from 'react';
 import { StyleSheet } from 'react-native';
 import { List, Switch, Badge } from 'react-native-paper';
 import { fontFamilies } from '../theme/typography';
@@ -14,7 +14,7 @@ interface CustomListItemProps {
   onPress?: () => void;
 }
 
-export const CustomListItem: React.FC<CustomListItemProps> = ({
+export const CustomListItem = memo<CustomListItemProps>(function CustomListItem({
   title,
   description,
   leftIcon,
@@ -23,34 +23,35 @@ export const CustomListItem: React.FC<CustomListItemProps> = ({
   onSwitchChange,
   badgeValue,
   onPress,
-}) => {
-  const getLeftIcon = (props: any) => {
-    if (leftIcon) {
-      return <List.Icon {...props} icon={leftIcon} />;
-    }
-    return null;
-  };
+}) {
+  const getLeftIcon = useCallback(
+    (props: any) => (leftIcon ? <List.Icon {...props} icon={leftIcon} /> : null),
+    [leftIcon],
+  );
 
-  const getRightIcon = (props: any) => {
-    switch (rightType) {
-      case 'arrow':
-        return <List.Icon {...props} icon="chevron-right" />;
-      case 'switch':
-        return (
-          <Switch
-            value={switchValue}
-            onValueChange={onSwitchChange}
-            style={styles.switch}
-          />
-        );
-      case 'badge':
-        return badgeValue !== undefined ? (
-          <Badge style={styles.badge}>{badgeValue}</Badge>
-        ) : null;
-      default:
-        return null;
-    }
-  };
+  const getRightIcon = useCallback(
+    (props: any) => {
+      switch (rightType) {
+        case 'arrow':
+          return <List.Icon {...props} icon="chevron-right" />;
+        case 'switch':
+          return (
+            <Switch
+              value={switchValue}
+              onValueChange={onSwitchChange}
+              style={styles.switch}
+            />
+          );
+        case 'badge':
+          return badgeValue !== undefined ? (
+            <Badge style={styles.badge}>{badgeValue}</Badge>
+          ) : null;
+        default:
+          return null;
+      }
+    },
+    [rightType, switchValue, onSwitchChange, badgeValue],
+  );
 
   return (
     <List.Item
@@ -63,7 +64,7 @@ export const CustomListItem: React.FC<CustomListItemProps> = ({
       descriptionStyle={styles.description}
     />
   );
-};
+});
 
 const styles = StyleSheet.create({
   title: {

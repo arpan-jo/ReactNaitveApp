@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { StyleSheet, View, FlatList } from 'react-native';
+import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import { StyleSheet, View, FlatList, ListRenderItem } from 'react-native';
 import { Text, useTheme } from 'react-native-paper';
 import { observer } from 'mobx-react-lite';
 import { useTranslation } from 'react-i18next';
@@ -19,20 +19,27 @@ export const PostsTab = observer(() => {
   }, [viewModel.fetchPosts]);
 
   const filteredPosts = viewModel.posts.filter(post =>
-    post.title.toLowerCase().includes(searchQuery.toLowerCase())
+    post.title.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
-  const renderPostItem = ({ item }: { item: Post }) => (
+  const renderPostItem = useCallback<ListRenderItem<Post>>(({ item }) => (
     <CustomCard
       title={item.title}
       subtitle={`Post #${item.id}`}
       content={item.body}
       style={styles.card}
     />
+  ), []);
+
+  const keyExtractor = useCallback((item: Post) => item.id.toString(), []);
+
+  const containerStyle = useMemo(
+    () => [styles.container, { backgroundColor: theme.colors.background }],
+    [theme.colors.background],
   );
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View style={containerStyle}>
       <View style={styles.searchWrapper}>
         <CustomSearchbar
           value={searchQuery}
@@ -43,11 +50,15 @@ export const PostsTab = observer(() => {
 
       <FlatList
         data={filteredPosts}
-        keyExtractor={item => item.id.toString()}
+        keyExtractor={keyExtractor}
         renderItem={renderPostItem}
         refreshing={viewModel.isRefreshing}
         onRefresh={viewModel.refreshPosts}
         contentContainerStyle={styles.listContent}
+        removeClippedSubviews
+        maxToRenderPerBatch={10}
+        windowSize={10}
+        initialNumToRender={10}
         ListEmptyComponent={
           !viewModel.isLoading ? (
             <View style={styles.empty}>

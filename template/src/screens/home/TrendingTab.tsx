@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet, View, ScrollView } from 'react-native';
 import { Text, useTheme, Surface } from 'react-native-paper';
 import { observer } from 'mobx-react-lite';
@@ -25,20 +25,20 @@ const TRENDING: TrendingItem[] = [
 export const TrendingTab = observer(() => {
   const theme = useTheme();
 
-  return (
-    <ScrollView
-      style={[styles.container, { backgroundColor: theme.colors.background }]}
-      contentContainerStyle={styles.content}
-    >
-      <Text
-        variant="labelLarge"
-        style={[styles.sectionLabel, { color: theme.colors.onSurfaceVariant }]}
-      >
-        Trending this week
-      </Text>
+  const containerStyle = useMemo(
+    () => [styles.container, { backgroundColor: theme.colors.background }],
+    [theme.colors.background],
+  );
 
-      {TRENDING.map((item, index) => (
-        <Surface key={item.id} style={[styles.card, { backgroundColor: theme.colors.surface }]} elevation={1}>
+  // TRENDING is static — only recompute rendered items when theme changes
+  const trendingItems = useMemo(
+    () =>
+      TRENDING.map((item, index) => (
+        <Surface
+          key={item.id}
+          style={[styles.card, { backgroundColor: theme.colors.surface }]}
+          elevation={1}
+        >
           <View style={[styles.rank, { backgroundColor: theme.colors.primaryContainer }]}>
             <Text style={[styles.rankText, { color: theme.colors.primary }]}>
               {index + 1}
@@ -75,7 +75,19 @@ export const TrendingTab = observer(() => {
             </View>
           </View>
         </Surface>
-      ))}
+      )),
+    [theme],
+  );
+
+  return (
+    <ScrollView style={containerStyle} contentContainerStyle={styles.content}>
+      <Text
+        variant="labelLarge"
+        style={[styles.sectionLabel, { color: theme.colors.onSurfaceVariant }]}
+      >
+        Trending this week
+      </Text>
+      {trendingItems}
     </ScrollView>
   );
 });

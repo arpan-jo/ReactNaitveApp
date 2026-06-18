@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { StyleSheet } from 'react-native';
 import { Dialog, Portal, Text, Button } from 'react-native-paper';
 import { fontFamilies } from '../theme/typography';
@@ -14,7 +14,7 @@ interface CustomDialogProps {
   showCancel?: boolean;
 }
 
-export const CustomDialog: React.FC<CustomDialogProps> = ({
+export const CustomDialog = memo<CustomDialogProps>(function CustomDialog({
   visible,
   title,
   message,
@@ -23,7 +23,7 @@ export const CustomDialog: React.FC<CustomDialogProps> = ({
   confirmText = 'OK',
   cancelText = 'Cancel',
   showCancel = true,
-}) => {
+}) {
   return (
     <Portal>
       <Dialog visible={visible} onDismiss={onDismiss}>
@@ -46,7 +46,7 @@ export const CustomDialog: React.FC<CustomDialogProps> = ({
       </Dialog>
     </Portal>
   );
-};
+});
 
 const styles = StyleSheet.create({
   title: {

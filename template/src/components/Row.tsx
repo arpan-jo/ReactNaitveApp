@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo, useMemo } from 'react';
 import { View, StyleSheet, ViewStyle } from 'react-native';
 
 interface RowProps {
@@ -10,31 +10,25 @@ interface RowProps {
   style?: ViewStyle;
 }
 
-export const Row: React.FC<RowProps> = ({
+export const Row = memo<RowProps>(function Row({
   children,
   alignItems = 'stretch',
   justifyContent = 'flex-start',
   gap = 0,
   wrap = true,
   style,
-}) => {
-  return (
-    <View
-      style={[
-        styles.row,
-        {
-          alignItems,
-          justifyContent,
-          gap,
-          flexWrap: wrap ? 'wrap' : 'nowrap',
-        },
-        style,
-      ]}
-    >
-      {children}
-    </View>
+}) {
+  const dynamicStyle = useMemo(
+    () => [
+      styles.row,
+      { alignItems, justifyContent, gap, flexWrap: wrap ? 'wrap' : 'nowrap' } as ViewStyle,
+      style,
+    ],
+    [alignItems, justifyContent, gap, wrap, style],
   );
-};
+
+  return <View style={dynamicStyle}>{children}</View>;
+});
 
 const styles = StyleSheet.create({
   row: {
@@ -42,4 +36,5 @@ const styles = StyleSheet.create({
     width: '100%',
   },
 });
+
 export default Row;

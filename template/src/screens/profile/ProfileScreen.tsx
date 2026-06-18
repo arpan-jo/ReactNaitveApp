@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Text, useTheme } from 'react-native-paper';
@@ -22,11 +22,39 @@ export const ProfileScreen = observer(() => {
   const navigation = useNavigation<DrawerNavigationProp<DrawerParamList>>();
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
 
+  const handleOpenDrawer = useCallback(() => navigation.openDrawer(), [navigation]);
+  const handleShowLogout = useCallback(() => setShowLogoutDialog(true), []);
+  const handleDismissLogout = useCallback(() => setShowLogoutDialog(false), []);
+  const handleConfirmLogout = useCallback(() => {
+    setShowLogoutDialog(false);
+    authStore.logout();
+  }, [authStore]);
+
+  const containerStyle = useMemo(
+    () => [styles.container, { backgroundColor: theme.colors.background }],
+    [theme.colors.background],
+  );
+
+  const logoutBtnStyle = useMemo(
+    () => [styles.btn, { backgroundColor: theme.colors.error }],
+    [theme.colors.error],
+  );
+
+  const labelStyle = useMemo(
+    () => [styles.label, { color: theme.colors.outline }],
+    [theme.colors.outline],
+  );
+
+  const valStyle = useMemo(
+    () => [styles.val, { color: theme.colors.onSurface }],
+    [theme.colors.onSurface],
+  );
+
   return (
-    <SafeAreaView edges={['bottom', 'left', 'right']} style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={containerStyle}>
       <CustomHeader
         title={t('profile.title')}
-        onMenuPress={() => navigation.openDrawer()}
+        onMenuPress={handleOpenDrawer}
       />
 
       <View style={styles.content}>
@@ -40,35 +68,23 @@ export const ProfileScreen = observer(() => {
 
         <CustomCard title={authStore.user?.name || 'Guest User'} style={styles.card}>
           <View style={styles.infoRow}>
-            <Text style={[styles.label, { color: theme.colors.outline }]}>
-              {t('profile.username')}
-            </Text>
-            <Text style={[styles.val, { color: theme.colors.onSurface }]}>
-              {authStore.user?.name || 'Guest'}
-            </Text>
+            <Text style={labelStyle}>{t('profile.username')}</Text>
+            <Text style={valStyle}>{authStore.user?.name || 'Guest'}</Text>
           </View>
           <View style={styles.infoRow}>
-            <Text style={[styles.label, { color: theme.colors.outline }]}>
-              {t('profile.email')}
-            </Text>
-            <Text style={[styles.val, { color: theme.colors.onSurface }]}>
-              {authStore.user?.email || 'guest@domain.com'}
-            </Text>
+            <Text style={labelStyle}>{t('profile.email')}</Text>
+            <Text style={valStyle}>{authStore.user?.email || 'guest@domain.com'}</Text>
           </View>
           <View style={styles.infoRow}>
-            <Text style={[styles.label, { color: theme.colors.outline }]}>
-              {t('profile.role')}
-            </Text>
-            <Text style={[styles.val, { color: theme.colors.onSurface }]}>
-              {authStore.user?.role || 'Guest'}
-            </Text>
+            <Text style={labelStyle}>{t('profile.role')}</Text>
+            <Text style={valStyle}>{authStore.user?.role || 'Guest'}</Text>
           </View>
         </CustomCard>
 
         <CustomButton
           mode="contained"
-          onPress={() => setShowLogoutDialog(true)}
-          style={[styles.btn, { backgroundColor: theme.colors.error }]}
+          onPress={handleShowLogout}
+          style={logoutBtnStyle}
           icon="logout"
         >
           {t('profile.logoutButton')}
@@ -81,11 +97,8 @@ export const ProfileScreen = observer(() => {
         message={t('profile.logoutConfirm')}
         confirmText={t('profile.logoutButton')}
         cancelText={t('common.cancel')}
-        onConfirm={() => {
-          setShowLogoutDialog(false);
-          authStore.logout();
-        }}
-        onDismiss={() => setShowLogoutDialog(false)}
+        onConfirm={handleConfirmLogout}
+        onDismiss={handleDismissLogout}
       />
     </SafeAreaView>
   );
@@ -128,4 +141,5 @@ const styles = StyleSheet.create({
     marginTop: 24,
   },
 });
+
 export default ProfileScreen;

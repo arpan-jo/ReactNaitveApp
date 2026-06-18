@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { StyleSheet, View, ViewStyle } from 'react-native';
 import { Switch, Text, useTheme } from 'react-native-paper';
 import { fontFamilies } from '../theme/typography';
@@ -11,13 +11,13 @@ interface CustomSwitchProps {
   disabled?: boolean;
 }
 
-export const CustomSwitch: React.FC<CustomSwitchProps> = ({
+export const CustomSwitch = memo<CustomSwitchProps>(function CustomSwitch({
   label,
   value,
   onValueChange,
   style,
   disabled = false,
-}) => {
+}) {
   const theme = useTheme();
 
   return (
@@ -32,7 +32,7 @@ export const CustomSwitch: React.FC<CustomSwitchProps> = ({
       />
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   container: {

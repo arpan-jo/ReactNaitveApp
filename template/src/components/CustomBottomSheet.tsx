@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { StyleSheet, View, Modal, Pressable, ViewStyle } from 'react-native';
 import { useTheme } from 'react-native-paper';
 
@@ -9,12 +9,12 @@ interface CustomBottomSheetProps {
   style?: ViewStyle;
 }
 
-export const CustomBottomSheet: React.FC<CustomBottomSheetProps> = ({
+export const CustomBottomSheet = memo<CustomBottomSheetProps>(function CustomBottomSheet({
   visible,
   onClose,
   children,
   style,
-}) => {
+}) {
   const theme = useTheme();
 
   return (
@@ -33,7 +33,7 @@ export const CustomBottomSheet: React.FC<CustomBottomSheetProps> = ({
       </View>
     </Modal>
   );
-};
+});
 
 const styles = StyleSheet.create({
   backdrop: {

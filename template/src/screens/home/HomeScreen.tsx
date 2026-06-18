@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { StyleSheet } from 'react-native';
 import { useTheme } from 'react-native-paper';
 import { observer } from 'mobx-react-lite';
@@ -18,6 +18,10 @@ export const HomeScreen = observer(() => {
   const navigation = useNavigation<DrawerNavigationProp<DrawerParamList>>();
   const [showAddDialog, setShowAddDialog] = useState(false);
 
+  const handleOpenDrawer = useCallback(() => navigation.openDrawer(), [navigation]);
+  const handleOpenDialog = useCallback(() => setShowAddDialog(true), []);
+  const handleCloseDialog = useCallback(() => setShowAddDialog(false), []);
+
   return (
     <SafeAreaView
       edges={['bottom', 'left', 'right']}
@@ -25,14 +29,14 @@ export const HomeScreen = observer(() => {
     >
       <CustomHeader
         title={t('home.title')}
-        onMenuPress={() => navigation.openDrawer()}
+        onMenuPress={handleOpenDrawer}
       />
 
       <HomeTopTabNavigator />
 
       <CustomFAB
         icon="plus"
-        onPress={() => setShowAddDialog(true)}
+        onPress={handleOpenDialog}
         label={t('home.fabLabel')}
       />
 
@@ -41,8 +45,8 @@ export const HomeScreen = observer(() => {
         title={t('home.fabLabel')}
         message="This is a demonstration of opening a custom alert modal on Floating Action Button (FAB) pressed. Reusable components work instantly!"
         confirmText={t('common.ok')}
-        onConfirm={() => setShowAddDialog(false)}
-        onDismiss={() => setShowAddDialog(false)}
+        onConfirm={handleCloseDialog}
+        onDismiss={handleCloseDialog}
         showCancel={false}
       />
     </SafeAreaView>

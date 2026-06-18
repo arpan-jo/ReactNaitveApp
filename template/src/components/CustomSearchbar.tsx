@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { StyleSheet, ViewStyle } from 'react-native';
 import { Searchbar } from 'react-native-paper';
 import { fontFamilies } from '../theme/typography';
@@ -10,12 +10,12 @@ interface CustomSearchbarProps {
   style?: ViewStyle;
 }
 
-export const CustomSearchbar: React.FC<CustomSearchbarProps> = ({
+export const CustomSearchbar = memo<CustomSearchbarProps>(function CustomSearchbar({
   value,
   onChangeText,
   placeholder = 'Search...',
   style,
-}) => {
+}) {
   return (
     <Searchbar
       placeholder={placeholder}
@@ -25,7 +25,7 @@ export const CustomSearchbar: React.FC<CustomSearchbarProps> = ({
       inputStyle={styles.input}
     />
   );
-};
+});
 
 const styles = StyleSheet.create({
   search: {
