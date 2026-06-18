@@ -531,7 +531,7 @@ npx uri-scheme open "https://myAppName.com/main/dashboard" --ios
 Initialize a new project using the path to this template package:
 
 ```bash
-npx @react-native-community/cli@latest init MyNewApp --template https://github.com/arpan-jo/ReactNaitveApp.git
+npx @react-native-community/cli@20.1.0 init MyNewApp --version 0.85.1 --template https://github.com/arpan-jo/ReactNaitveApp.git
 ```
 
 ### Steps to Run Post-Initialization:
