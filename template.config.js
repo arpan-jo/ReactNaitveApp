@@ -1,5 +1,5 @@
 module.exports = {
-  placeholderName: 'ReactNativeApp',
-  titlePlaceholder: 'ReactNativeApp',
+  placeholderName: 'HelloWorld',
+  titlePlaceholder: 'Hello World',
   templateDir: './template',
 };

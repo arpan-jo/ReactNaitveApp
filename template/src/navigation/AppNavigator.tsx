@@ -9,8 +9,8 @@ import { navigationRef } from './navigationRef';
 
 const linking = {
   prefixes: [
-    'ReactNativeApp://',
-    'https://ReactNativeApp.com',
+    'HelloWorld://',
+    'https://HelloWorld.com',
   ],
   config: {
     screens: {

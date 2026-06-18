@@ -436,9 +436,9 @@ To add a new screen (e.g. `Dashboard`):
 
 The template is configured for deep linking (custom URL schemes and Universal/App Links) out-of-the-box:
 
-*   **iOS URL Scheme:** Registered in `Info.plist` under `CFBundleURLTypes` using the placeholder `ReactNativeApp` (auto-renamed to your project name upon initialization).
+*   **iOS URL Scheme:** Registered in `Info.plist` under `CFBundleURLTypes` using the placeholder `HelloWorld` (auto-renamed to your project name upon initialization).
 *   **iOS URL Handler:** Implemented inside `AppDelegate.swift` overriding `application(_:open:options:)` and Universal Links continuation.
-*   **Android Scheme & Hosts:** Configured in `AndroidManifest.xml` under `<intent-filter>` mapping the scheme `ReactNativeApp` and host `ReactNativeApp.com`.
+*   **Android Scheme & Hosts:** Configured in `AndroidManifest.xml` under `<intent-filter>` mapping the scheme `HelloWorld` and host `HelloWorld.com`.
 *   **React Navigation Mapping:** Configured inside `src/navigation/AppNavigator.tsx` pointing to nested screens:
     *   `login` -> Login Screen
     *   `main/home` -> Authenticated Home Screen
