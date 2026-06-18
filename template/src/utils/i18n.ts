@@ -8,6 +8,7 @@ import bn from '../assets/locales/bn.json';
 i18next
   .use(initReactI18next)
   .init({
+    compatibilityJSON: 'v3', // prevents Intl.PluralRules usage, which is unreliable in Hermes
     resources: {
       en: { translation: en },
       bn: { translation: bn },
