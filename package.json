@@ -1,0 +1,18 @@
+{
+  "name": "react-native-template-custom",
+  "version": "1.0.0",
+  "description": "Ready-to-use custom React Native CLI template with React Native Paper, MobX, MMKV, Axios, and localization.",
+  "main": "template.config.js",
+  "keywords": [
+    "react-native",
+    "template",
+    "boilerplate",
+    "paper",
+    "mobx",
+    "mmkv",
+    "mvvm",
+    "navigation"
+  ],
+  "author": "arpanjorng@gmail.com",
+  "license": "MIT"
+}

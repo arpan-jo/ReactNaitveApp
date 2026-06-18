@@ -1,0 +1,499 @@
+# React Native CLI Template (MVVM + MST + MMKV + i18n + Paper + Forms)
+
+A professional, ready-to-use React Native CLI template configured with a **purely functional architecture** (Custom Hooks for ViewModels and plain observable structures), **MobX-State-Tree (MST)** for state management, **MMKV** for secure storage, **Axios** for API queries, **i18next** for localization, **React Hook Form** for validation, and a set of **24 custom reusable UI components** built on **React Native Paper** (Material Design MD3).
+
+---
+
+## 📂 Project Structure & File Guide
+
+```
+react-native-template/
+├── template/                     # Codebase copied into new projects
+│   ├── App.tsx                   # Main entry supplying safe areas, i18n, and contexts
+│   ├── index.js                  # Component registry
+│   ├── react-native.config.js    # Asset link definitions (custom fonts)
+│   ├── babel.config.js           # Reanimated and Worklets plugin configuration
+│   ├── metro.config.js           # Metro bundler config
+│   ├── tsconfig.json             # TypeScript rules
+│   ├── android/                  # Android Gradle build configs (linked for icons)
+│   ├── ios/                      # iOS Xcode project configs (linked for fonts & icons)
+│   └── src/                      # Application Source
+│       ├── assets/
+│       │   ├── fonts/            # Inter static font files (.ttf)
+│       │   └── locales/          # Localization translations (en.json & bn.json)
+│       ├── components/           # 21 custom reusable UI components
+│       ├── navigation/           # Navigation setups (Drawer, Tabs, Stack)
+│       ├── network/              # Axios client config and endpoints
+│       ├── store/                # MobX-State-Tree models & MMKV snapshots
+│       ├── screens/              # Screen-wise nested Views & ViewModel Hooks
+│       │   ├── login/            # Login view and VM hook
+│       │   ├── home/             # Home feed view and VM hook
+│       │   ├── dashboard/        # Interactive components showcase view
+│       │   ├── profile/          # User profile details view
+│       │   └── settings/         # Light/dark mode & English/Bangla switch view
+│       └── theme/                # Custom typography and color configurations
+```
+
+---
+
+## 🏛️ MVVM Architecture Flow
+
+This template separates logic from presentation using the **MVVM (Model-View-ViewModel)** design pattern, implemented in a modern functional paradigm:
+1. **Model (MST Stores):** Data models defined using `mobx-state-tree`.
+2. **ViewModel (Custom Hooks):** Manage state inputs, form validation, and async API tasks.
+3. **View (observer Components):** Purely functional components that invoke ViewModel hooks and observe stores.
+
+```
+[Store (MST Model)] <--- Updates State ---> [ViewModel (React Hook)] <--- Binds UI State ---> [View (observer Component)]
+```
+
+---
+
+## 💎 Custom Reusable Components Reference
+
+Here is a reference of all **24 custom components** located in `src/components/`:
+
+### 1. `CustomButton`
+Wraps React Native Paper's `Button` with default Inter fonts and loading states.
+*   **Props:**
+    *   `mode?: 'text' | 'outlined' | 'contained' | 'elevated' | 'contained-tonal'` (default: `'contained'`)
+    *   `onPress: () => void`
+    *   `loading?: boolean`
+    *   `disabled?: boolean`
+    *   `icon?: string`
+    *   `children: React.ReactNode`
+    *   `style?: ViewStyle`
+    *   `labelStyle?: TextStyle`
+*   **Usage:**
+    ```tsx
+    <CustomButton mode="contained" onPress={handlePress} loading={isLoading}>
+      Click Me
+    </CustomButton>
+    ```
+
+### 2. `CustomInput`
+Wraps `TextInput` with an outlines design, input icons, and validation error messages.
+*   **Props:**
+    *   `label: string`
+    *   `value: string`
+    *   `onChangeText: (text: string) => void`
+    *   `placeholder?: string`
+    *   `error?: string`
+    *   `secureTextEntry?: boolean` (adds auto password visibility toggle)
+    *   `keyboardType?: KeyboardTypeOptions`
+    *   `leftIcon?: string`
+    *   `rightIcon?: string`
+    *   `onRightIconPress?: () => void`
+*   **Usage:**
+    ```tsx
+    <CustomInput
+      label="Email"
+      value={email}
+      onChangeText={setEmail}
+      error={emailError}
+      leftIcon="email-outline"
+    />
+    ```
+
+### 3. `CustomCard`
+A wrapper around `Card` to show content blocks.
+*   **Props:**
+    *   `title: string`
+    *   `subtitle?: string`
+    *   `coverImage?: string`
+    *   `content?: string`
+    *   `actions?: React.ReactNode`
+    *   `onPress?: () => void`
+*   **Usage:**
+    ```tsx
+    <CustomCard
+      title="Recent Post"
+      content="This is the post description."
+      coverImage="https://picsum.photos/700"
+    />
+    ```
+
+### 4. `CustomHeader`
+Standard Appbar navigation header.
+*   **Props:**
+    *   `title: string`
+    *   `subtitle?: string`
+    *   `onBackPress?: () => void`
+    *   `onMenuPress?: () => void` (Drawer toggle handle)
+    *   `actions?: Array<{ icon: string; onPress: () => void }>`
+
+### 5. `CustomFAB`
+Floating Action Button.
+*   **Props:**
+    *   `icon: string`
+    *   `onPress: () => void`
+    *   `label?: string`
+
+### 6. `CustomLoader`
+Centered fullscreen backdrop activity spinner.
+*   **Props:**
+    *   `visible: boolean`
+    *   `message?: string`
+    *   `isFullScreen?: boolean` (default: `true`)
+
+### 7. `CustomThemeToggler`
+A round icon button that toggles `themeStore.isDarkMode`.
+
+### 8. `CustomLanguageToggler`
+Segmented buttons that switch language settings between `'en'` and `'bn'`.
+
+### 9. `CustomListItem`
+Settings list row.
+*   **Props:**
+    *   `title: string`
+    *   `description?: string`
+    *   `leftIcon?: string`
+    *   `rightType?: 'arrow' | 'switch' | 'badge' | 'none'`
+    *   `switchValue?: boolean`
+    *   `onSwitchChange?: (val: boolean) => void`
+    *   `badgeValue?: string | number`
+
+### 10. `CustomSwitch`
+Labeled switch toggle.
+*   **Props:**
+    *   `label: string`
+    *   `value: boolean`
+    *   `onValueChange: (val: boolean) => void`
+
+### 11. `CustomBadge`
+Simple circular badge wrapper.
+*   **Props:**
+    *   `children?: string | number`
+    *   `visible?: boolean`
+    *   `size?: number`
+
+### 12. `CustomAvatar`
+Renders initials, standard icons, or custom images.
+*   **Props:**
+    *   `type?: 'text' | 'image' | 'icon'`
+    *   `value: string` (initials text, image URL, or icon string)
+    *   `size?: number`
+
+### 13. `CustomDialog`
+Standard modal alert dialog inside a Paper Portal.
+*   **Props:**
+    *   `visible: boolean`
+    *   `title: string`
+    *   `message: string`
+    *   `onConfirm: () => void`
+    *   `onDismiss: () => void`
+    *   `confirmText?: string`
+    *   `cancelText?: string`
+    *   `showCancel?: boolean`
+
+### 14. `CustomBottomSheet`
+A custom modal drawer slide-up component.
+*   **Props:**
+    *   `visible: boolean`
+    *   `onClose: () => void`
+    *   `children: React.ReactNode`
+
+### 15. `CustomChip`
+Chip tag container.
+*   **Props:**
+    *   `children: React.ReactNode`
+    *   `selected?: boolean`
+    *   `onPress?: () => void`
+    *   `onClose?: () => void`
+
+### 16. `CustomProgressBar`
+Horizontal progress indicator.
+*   **Props:**
+    *   `progress: number` (value from `0` to `1`)
+    *   `label?: string`
+
+### 17. `CustomDivider`
+Consistent spacing divider.
+*   **Props:**
+    *   `marginVertical?: number` (default: `12`)
+
+### 18. `CustomSearchbar`
+Clean text Searchbar.
+*   **Props:**
+    *   `value: string`
+    *   `onChangeText: (text: string) => void`
+    *   `placeholder?: string`
+
+### 19. `CustomFilePicker`
+Pick single/multiple documents utilizing `@react-native-documents/picker`.
+*   **Props:**
+    *   `onFilePicked: (files: PickedFile[]) => void`
+    *   `allowMultiSelection?: boolean`
+    *   `allowedTypes?: string[]` (e.g. `['application/pdf']`)
+    *   `label?: string`
+
+### 20. `CustomFormInput`
+Controlled text input component wrapper that integrates `CustomInput` with React Hook Form.
+*   **Props:**
+    *   `name: string` (RHF register key)
+    *   `control: Control<any>` (RHF control context)
+    *   `rules?: RegisterOptions` (validation constraints)
+    *   `label: string`
+    *   `placeholder?: string`
+    *   `secureTextEntry?: boolean`
+    *   `leftIcon?: string`
+    *   `rightIcon?: string`
+    *   `disabled?: boolean`
+
+### 21. `CustomFormSwitch`
+Controlled switch component wrapper that integrates `CustomSwitch` with React Hook Form.
+*   **Props:**
+    *   `name: string` (RHF register key)
+    *   `control: Control<any>` (RHF control context)
+    *   `rules?: RegisterOptions` (validation constraints)
+    *   `label: string`
+    *   `disabled?: boolean`
+
+### 22. `CustomFormFilePicker`
+Controlled document picker component wrapper that integrates `CustomFilePicker` with React Hook Form, exposing errors via Paper's `HelperText`.
+*   **Props:**
+    *   `name: string` (RHF register key)
+    *   `control: Control<any>` (RHF control context)
+    *   `rules?: RegisterOptions` (validation constraints)
+    *   `allowMultiSelection?: boolean`
+    *   `allowedTypes?: string[]`
+    *   `label?: string`
+
+### 23. `Row` & 24. `Col` (Grid System)
+Grid systems built for flex partitioning.
+*   **Row Props:**
+    *   `alignItems?: 'flex-start' | 'flex-end' | 'center' | 'stretch'`
+    *   `justifyContent?: 'flex-start' | 'center' | 'space-between'`
+    *   `gap?: number`
+*   **Col Props:**
+    *   `span?: number` (1 to 12)
+    *   `flex?: number | string` (proportional share)
+*   **Usage:**
+    ```tsx
+    <Row gap={12}>
+      <Col span={6}>
+        <Text>Left Block (50%)</Text>
+      </Col>
+      <Col span={6}>
+        <Text>Right Block (50%)</Text>
+      </Col>
+    </Row>
+    ```
+
+---
+
+## 📝 Form Handling & Validation (React Hook Form)
+
+The template utilizes **React Hook Form** to manage form states and validate inputs efficiently. Controlled form inputs under `src/components/` handle value bindings, blur triggers, and error messages automatically.
+
+### Creating and Validating Forms
+
+1. Define the validation constraints in the **View** component (e.g. `LoginScreen.tsx`):
+   ```tsx
+   <CustomFormInput
+     name="email"
+     control={viewModel.control}
+     label="Email Address"
+     rules={{
+       required: "Email is required",
+       pattern: {
+         value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+         message: "Please enter a valid email address",
+       },
+     }}
+   />
+   ```
+
+2. Expose the `control` and standard submit/state helpers in the **ViewModel** hook (e.g. `useLoginViewModel.ts`):
+   ```typescript
+   import { useForm } from 'react-hook-form';
+
+   export const useLoginViewModel = () => {
+     const { control, handleSubmit } = useForm({
+       defaultValues: { email: '', password: '' },
+       mode: 'onBlur', // Validates when users leave a field
+     });
+
+     const submitLogin = async () => {
+       return await handleSubmit(async (data) => {
+         // Executed only if validations succeed
+         console.log(data.email, data.password);
+       })();
+     };
+
+     return { control, submitLogin };
+   };
+   ```
+
+---
+
+## ⚡ State Management (MobX-State-Tree)
+
+All stores are declared under `src/store/` as MST models:
+- **`AuthStore.ts`**: Handles authentication states and login/logout action sequences.
+- **`ThemeStore.ts`**: Manages light/dark mode selection.
+- **`LanguageStore.ts`**: Updates default translations and language context.
+
+### RootStore & Snapshots (Automatic Persistence)
+In `src/store/index.tsx`, the `RootStore` combined model binds all sub-stores. We leverage MST's native snapshots:
+*   **On Startup:** The complete store tree is loaded synchronously from MMKV and instantiated:
+    ```typescript
+    const savedState = storage.getString(ROOT_STORAGE_KEY);
+    export const rootStore = RootStore.create(savedState ? JSON.parse(savedState) : {});
+    ```
+*   **On Modifications:** MST's `onSnapshot` hook writes updates back to MMKV in a single serialized block:
+    ```typescript
+    onSnapshot(rootStore, (snapshot) => {
+      storage.set(ROOT_STORAGE_KEY, JSON.stringify(snapshot));
+    });
+    ```
+
+---
+
+## 🛜 Offline Caching System
+
+The template implements a robust cache manager `src/utils/offlineCache.ts` wrapping MMKV:
+*   `offlineCache.set(key, data, expireInMinutes)`: Save data to cache with a custom TTL.
+*   `offlineCache.get(key)`: Retrieve cache (returns `null` if expired).
+*   `offlineCache.getOrFetch(key, fetchFn, expireInMinutes)`: Tries returning valid cache. If expired or missing, triggers the network function and updates the cache.
+*   **Network Failure Fallback:** If the API fetch throws an exception (due to network loss), it automatically serves the expired cached data as a fallback so that the screen remains functional.
+
+---
+
+## 🌐 API Networking (Axios & Optional Encryption)
+
+The Axios client wrapper in `src/network/apiClient.ts` includes:
+- **Automatic Headers:** Injects authorization headers if `authStore.authToken` is populated.
+- **Auto Logout:** Automatically logs the user out if a request returns a `401 Unauthorized` status.
+- **Normalized Errors:** Normalizes network failures and handles request/response logging in `__DEV__` mode.
+- **Optional Payload Encryption (AES-256):** Transparently encrypts request bodies and decrypts response bodies.
+
+### Payload Encryption Toggles
+
+Encryption is powered by `crypto-js` (fully functional on JS-only layers without native link bindings).
+
+1. **Global Toggles (Off by Default):**
+   In `src/network/apiClient.ts`, you can configure the global switches:
+   ```typescript
+   export const IS_API_ENCRYPTION_ENABLED = false; // Turn on/off request encryption
+   export const IS_API_DECRYPTION_ENABLED = false; // Turn on/off response decryption
+   ```
+
+2. **Per-Request Toggles:**
+   If you want to encrypt or decrypt data for specific endpoints only, pass `encrypt` or `decrypt` configs to your request:
+   ```typescript
+   // Send encrypted request body and decrypt the returned payload
+   const response = await apiClient.post('/submit-data', data, {
+     encrypt: true,
+     decrypt: true
+   });
+   ```
+
+3. **Encryption Standard:**
+   Encrypted request payloads are serialized to string, AES-encrypted, and wrapped in:
+   ```json
+   {
+     "payload": "U2FsdGVkX1+...encrypted..."
+   }
+   ```
+   A header of `X-Encrypted: true` is automatically injected into the request headers. If the server returns an encrypted payload (indicated by the `X-Encrypted: true` response header), the client will automatically decrypt it.
+
+---
+
+## 🗺️ How to Create a New Screen
+
+To add a new screen (e.g. `Dashboard`):
+
+1.  **Create a folder:** `src/screens/dashboard/`.
+2.  **Create ViewModel Hook (`useDashboardViewModel.ts`):**
+    ```typescript
+    import { useState } from 'react';
+    export const useDashboardViewModel = () => {
+      const [data, setData] = useState(null);
+      // add functions/states
+      return { data };
+    };
+    ```
+3.  **Create View Screen (`DashboardScreen.tsx`):**
+    ```tsx
+    import React from 'react';
+    import { View } from 'react-native';
+    import { observer } from 'mobx-react-lite';
+    import { useDashboardViewModel } from './useDashboardViewModel';
+    
+    export const DashboardScreen = observer(() => {
+      const viewModel = useDashboardViewModel();
+      return (
+        <View />
+      );
+    });
+    ```
+4.  **Register Screen:** Add the screen references to `src/navigation/DrawerNavigator.tsx` or `src/navigation/TabNavigator.tsx`.
+
+---
+
+## 🔗 Deep Linking Configuration
+
+The template is configured for deep linking (custom URL schemes and Universal/App Links) out-of-the-box:
+
+*   **iOS URL Scheme:** Registered in `Info.plist` under `CFBundleURLTypes` using the placeholder `ReactNativeApp` (auto-renamed to your project name upon initialization).
+*   **iOS URL Handler:** Implemented inside `AppDelegate.swift` overriding `application(_:open:options:)` and Universal Links continuation.
+*   **Android Scheme & Hosts:** Configured in `AndroidManifest.xml` under `<intent-filter>` mapping the scheme `ReactNativeApp` and host `ReactNativeApp.com`.
+*   **React Navigation Mapping:** Configured inside `src/navigation/AppNavigator.tsx` pointing to nested screens:
+    *   `login` -> Login Screen
+    *   `main/home` -> Authenticated Home Screen
+    *   `main/dashboard` -> Authenticated Dashboard Screen
+    *   `profile` -> Authenticated Profile Screen
+    *   `settings` -> Authenticated Settings Screen
+
+### How to Test Deep Linking
+
+#### Testing on Android Emulator:
+```bash
+# Test URL Scheme (Custom URI)
+npx uri-scheme open "myAppName://profile" --android
+
+# Test App Link (HTTP/HTTPS)
+npx uri-scheme open "https://myAppName.com/main/dashboard" --android
+```
+
+#### Testing on iOS Simulator:
+```bash
+# Test URL Scheme (Custom URI)
+npx uri-scheme open "myAppName://profile" --ios
+
+# Test Universal Link (HTTP/HTTPS)
+npx uri-scheme open "https://myAppName.com/main/dashboard" --ios
+```
+
+---
+
+## ⚙️ Initializing a New Project
+
+Initialize a new project using the path to this template package:
+
+```bash
+npx @react-native-community/cli@latest init MyNewApp --template /absolute/path/to/react-native-template
+```
+
+### Steps to Run Post-Initialization:
+
+1. **Install dependencies:**
+   ```bash
+   cd MyNewApp
+   yarn install
+   ```
+
+2. **Link Assets (Fonts and Icons):**
+   ```bash
+   npx react-native-asset
+   ```
+
+3. **Install Pods (for iOS):**
+   ```bash
+   cd ios && pod install && cd ..
+   ```
+
+4. **Start and Run:**
+   - Run Android: `yarn android`
+   - Run iOS: `yarn ios`
