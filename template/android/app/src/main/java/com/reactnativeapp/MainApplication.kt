@@ -4,6 +4,7 @@ import android.app.Application
 import com.facebook.react.PackageList
 import com.facebook.react.ReactApplication
 import com.facebook.react.ReactHost
+import com.facebook.react.ReactNativeApplicationEntryPoint
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 
 class MainApplication : Application(), ReactApplication {
@@ -21,12 +22,6 @@ class MainApplication : Application(), ReactApplication {
 
   override fun onCreate() {
     super.onCreate()
-    try {
-      val entryPointClass = Class.forName("com.facebook.react.React" + "Native" + "ApplicationEntryPoint")
-      val loadMethod = entryPointClass.getMethod("loadReactNative", Application::class.java)
-      loadMethod.invoke(null, this)
-    } catch (e: Exception) {
-      throw RuntimeException(e)
-    }
+    ReactNativeApplicationEntryPoint.loadReactNative(this)
   }
 }
