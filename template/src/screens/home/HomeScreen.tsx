@@ -1,16 +1,16 @@
-import React, { useState, useCallback } from 'react';
-import { StyleSheet } from 'react-native';
-import { useTheme } from 'react-native-paper';
-import { observer } from 'mobx-react-lite';
-import { DrawerNavigationProp } from '@react-navigation/drawer';
-import { useNavigation } from '@react-navigation/native';
-import { useTranslation } from 'react-i18next';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { CustomHeader } from '../../components/CustomHeader';
-import { CustomFAB } from '../../components/CustomFAB';
-import { CustomDialog } from '../../components/CustomDialog';
-import { HomeTopTabNavigator } from '../../navigation/TopTabNavigator';
-import { DrawerParamList } from '../../navigation/DrawerNavigator';
+import React, { useState, useCallback } from "react";
+import { StyleSheet } from "react-native";
+import { useTheme } from "react-native-paper";
+import { observer } from "mobx-react-lite";
+import { DrawerNavigationProp } from "@react-navigation/drawer";
+import { useNavigation } from "@react-navigation/native";
+import { useTranslation } from "react-i18next";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { CustomHeader } from "../../components/CustomHeader";
+import { CustomFAB } from "../../components/CustomFAB";
+import { CustomDialog } from "../../components/CustomDialog";
+import { HomeTopTabNavigator } from "../../navigation/TopTabNavigator";
+import { DrawerParamList } from "../../navigation/DrawerNavigator";
 
 export const HomeScreen = observer(() => {
   const { t } = useTranslation();
@@ -18,33 +18,33 @@ export const HomeScreen = observer(() => {
   const navigation = useNavigation<DrawerNavigationProp<DrawerParamList>>();
   const [showAddDialog, setShowAddDialog] = useState(false);
 
-  const handleOpenDrawer = useCallback(() => navigation.openDrawer(), [navigation]);
+  const handleOpenDrawer = useCallback(
+    () => navigation.openDrawer(),
+    [navigation],
+  );
   const handleOpenDialog = useCallback(() => setShowAddDialog(true), []);
   const handleCloseDialog = useCallback(() => setShowAddDialog(false), []);
 
   return (
     <SafeAreaView
-      edges={['bottom', 'left', 'right']}
+      edges={["left", "right"]}
       style={[styles.container, { backgroundColor: theme.colors.background }]}
     >
-      <CustomHeader
-        title={t('home.title')}
-        onMenuPress={handleOpenDrawer}
-      />
+      <CustomHeader title={t("home.title")} onMenuPress={handleOpenDrawer} />
 
       <HomeTopTabNavigator />
 
       <CustomFAB
         icon="plus"
         onPress={handleOpenDialog}
-        label={t('home.fabLabel')}
+        label={t("home.fabLabel")}
       />
 
       <CustomDialog
         visible={showAddDialog}
-        title={t('home.fabLabel')}
+        title={t("home.fabLabel")}
         message="This is a demonstration of opening a custom alert modal on Floating Action Button (FAB) pressed. Reusable components work instantly!"
-        confirmText={t('common.ok')}
+        confirmText={t("common.ok")}
         onConfirm={handleCloseDialog}
         onDismiss={handleCloseDialog}
         showCancel={false}
