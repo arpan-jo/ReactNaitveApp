@@ -4,12 +4,14 @@ import { Text, useTheme } from 'react-native-paper';
 import { observer } from 'mobx-react-lite';
 import { useTranslation } from 'react-i18next';
 import { useLoginViewModel } from './useLoginViewModel';
-import { CustomFormInput } from '../../components/CustomFormInput';
-import { CustomButton } from '../../components/CustomButton';
-import { CustomThemeToggler } from '../../components/CustomThemeToggler';
-import { CustomLanguageToggler } from '../../components/CustomLanguageToggler';
-import { CustomDialog } from '../../components/CustomDialog';
-import { fontFamilies } from '../../theme/typography';
+import {
+  CustomFormInput,
+  CustomButton,
+  CustomThemeToggler,
+  CustomLanguageToggler,
+  CustomDialog,
+  fontFamilies,
+} from '@app/ui';
 
 export const LoginScreen = observer(() => {
   const { t } = useTranslation();

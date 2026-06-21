@@ -3,7 +3,7 @@ import { StyleSheet, View, ScrollView } from 'react-native';
 import { Text, useTheme, Surface } from 'react-native-paper';
 import { observer } from 'mobx-react-lite';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { fontFamilies } from '../../theme/typography';
+import { fontFamilies } from '@app/ui';
 
 interface TrendingItem {
   id: number;

@@ -6,11 +6,13 @@ import { observer } from 'mobx-react-lite';
 import { DrawerNavigationProp } from '@react-navigation/drawer';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { CustomHeader } from '../../components/CustomHeader';
-import { CustomSwitch } from '../../components/CustomSwitch';
-import { CustomLanguageToggler } from '../../components/CustomLanguageToggler';
-import { useStores } from '../../store';
-import { fontFamilies } from '../../theme/typography';
+import { useStores } from '@app/core';
+import {
+  CustomHeader,
+  CustomSwitch,
+  CustomLanguageToggler,
+  fontFamilies,
+} from '@app/ui';
 import { DrawerParamList } from '../../navigation/DrawerNavigator';
 
 export const SettingsScreen = observer(() => {

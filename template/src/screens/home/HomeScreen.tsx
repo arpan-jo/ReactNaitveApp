@@ -6,9 +6,7 @@ import { DrawerNavigationProp } from "@react-navigation/drawer";
 import { useNavigation } from "@react-navigation/native";
 import { useTranslation } from "react-i18next";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { CustomHeader } from "../../components/CustomHeader";
-import { CustomFAB } from "../../components/CustomFAB";
-import { CustomDialog } from "../../components/CustomDialog";
+import { CustomHeader, CustomFAB, CustomDialog } from "@app/ui";
 import { HomeTopTabNavigator } from "../../navigation/TopTabNavigator";
 import { DrawerParamList } from "../../navigation/DrawerNavigator";
 

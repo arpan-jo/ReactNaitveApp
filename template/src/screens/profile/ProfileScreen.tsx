@@ -6,13 +6,15 @@ import { observer } from 'mobx-react-lite';
 import { DrawerNavigationProp } from '@react-navigation/drawer';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { useStores } from '../../store';
-import { CustomHeader } from '../../components/CustomHeader';
-import { CustomAvatar } from '../../components/CustomAvatar';
-import { CustomCard } from '../../components/CustomCard';
-import { CustomButton } from '../../components/CustomButton';
-import { CustomDialog } from '../../components/CustomDialog';
-import { fontFamilies } from '../../theme/typography';
+import { useStores } from '@app/core';
+import {
+  CustomHeader,
+  CustomAvatar,
+  CustomCard,
+  CustomButton,
+  CustomDialog,
+  fontFamilies,
+} from '@app/ui';
 import { DrawerParamList } from '../../navigation/DrawerNavigator';
 
 export const ProfileScreen = observer(() => {

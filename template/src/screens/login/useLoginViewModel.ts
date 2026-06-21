@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useStores } from '../../store';
+import { useStores } from '@app/core';
 
 export const useLoginViewModel = () => {
   const { authStore } = useStores();
@@ -29,7 +29,7 @@ export const useLoginViewModel = () => {
 
       try {
         // Simulate API verification call delay
-        await new Promise((resolve) => setTimeout(resolve, 1500));
+        await new Promise((resolve) => setTimeout(() => resolve(null), 1500));
 
         authStore.login(data.email, data.email.split('@')[0], 'mock-jwt-token-xyz');
       } catch (e: any) {

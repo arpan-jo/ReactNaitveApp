@@ -4,9 +4,7 @@ import { Text, useTheme } from 'react-native-paper';
 import { observer } from 'mobx-react-lite';
 import { useTranslation } from 'react-i18next';
 import { useHomeViewModel, Post } from './useHomeViewModel';
-import { CustomCard } from '../../components/CustomCard';
-import { CustomSearchbar } from '../../components/CustomSearchbar';
-import { CustomLoader } from '../../components/CustomLoader';
+import { CustomCard, CustomSearchbar, CustomLoader } from '@app/ui';
 
 export const PostsTab = observer(() => {
   const { t } = useTranslation();

@@ -1,7 +1,5 @@
 import { useState, useCallback } from 'react';
-import apiClient from '../../network/apiClient';
-import { ENDPOINTS } from '../../network/endpoints';
-import offlineCache from '../../utils/offlineCache';
+import { apiClient, ENDPOINTS, offlineCache } from '@app/core';
 
 export interface Post {
   id: number;

@@ -1,6 +1,6 @@
 # React Native CLI Template (MVVM + MST + MMKV + i18n + Paper + Forms)
 
-A professional, ready-to-use React Native CLI template configured with a **purely functional architecture** (Custom Hooks for ViewModels and plain observable structures), **MobX-State-Tree (MST)** for state management, **MMKV** for secure storage, **Axios** for API queries, **i18next** for localization, **React Hook Form** for validation, and a set of **26 custom reusable UI components** built on **React Native Paper** (Material Design MD3).
+A professional, ready-to-use React Native CLI template configured with a **purely functional architecture** (Custom Hooks for ViewModels and plain observable structures), **MobX-State-Tree (MST)** for state management, **MMKV** for secure storage, **Axios** for API queries, **i18next** for localization, **React Hook Form** for validation, and a set of **27 custom reusable UI components** built on **React Native Paper** (Material Design MD3).
 
 ---
 
@@ -9,30 +9,62 @@ A professional, ready-to-use React Native CLI template configured with a **purel
 ```
 react-native-template/
 ├── template/                     # Codebase copied into new projects
-│   ├── App.tsx                   # Main entry supplying safe areas, i18n, and contexts
+│   ├── App.tsx                   # Main entry point (contexts and setups)
 │   ├── index.js                  # Component registry
-│   ├── react-native.config.js    # Asset link definitions (custom fonts)
+│   ├── package.json              # Monorepo root configuration defining Yarn Workspaces
+│   ├── react-native.config.js    # Asset link definitions (points to packages/ui for fonts)
 │   ├── babel.config.js           # Reanimated and Worklets plugin configuration
-│   ├── metro.config.js           # Metro bundler config
-│   ├── tsconfig.json             # TypeScript rules
+│   ├── metro.config.js           # Metro bundler config (with symlinks support enabled)
+│   ├── tsconfig.json             # TypeScript rules (with paths aliases mapped to workspaces)
 │   ├── android/                  # Android Gradle build configs (linked for icons)
 │   ├── ios/                      # iOS Xcode project configs (linked for fonts & icons)
-│   └── src/                      # Application Source
-│       ├── assets/
-│       │   ├── fonts/            # Inter static font files (.ttf)
-│       │   └── locales/          # Localization translations (en.json & bn.json)
-│       ├── components/           # 26 custom reusable UI components
-│       ├── navigation/           # Navigation setups (Drawer, Bottom Tabs, Material Top Tabs, Stack)
-│       ├── network/              # Axios client config and endpoints
-│       ├── store/                # MobX-State-Tree models & MMKV snapshots
-│       ├── screens/              # Screen-wise nested Views & ViewModel Hooks
-│       │   ├── login/            # Login view and VM hook
-│       │   ├── home/             # Home feed view and VM hook
-│       │   ├── dashboard/        # Interactive components showcase view
-│       │   ├── profile/          # User profile details view
-│       │   └── settings/         # Light/dark mode & English/Bangla switch view
-│       └── theme/                # Custom typography and color configurations
+│   ├── src/                      # Main App source (navigation routing & screens)
+│   │   ├── navigation/           # Navigation routers (Drawer, Bottom Tabs, Material Top Tabs, Stack)
+│   │   └── screens/              # Screen-wise nested Views & ViewModel Hooks
+│   │       ├── login/            # Login view and VM hook
+│   │       ├── home/             # Home feed view and VM hook
+│   │       ├── dashboard/        # Interactive components showcase view
+│   │       ├── profile/          # User profile details view
+│   │       └── settings/         # Light/dark mode & English/Bangla switch view
+│   └── packages/                 # Local Workspace Packages
+│       ├── core/                 # @app/core package (business logic, stores, network)
+│       │   ├── package.json      # Dependencies (axios, mmkv, mobx, i18next, etc.)
+│       │   ├── tsconfig.json     # Core package tsconfig
+│       │   └── src/
+│       │       ├── assets/locales/ # localization files (en.json, bn.json)
+│       │       ├── hooks/        # useDownload hook
+│       │       ├── store/        # MobX-State-Tree models & MMKV snapshots
+│       │       ├── network/      # Axios client configuration & endpoints
+│       │       ├── utils/        # i18n, secureStorage, offlineCache, crypto, downloader
+│       │       └── index.ts      # Package exports
+│       └── ui/                   # @app/ui package (reusable UI components & themes)
+│           ├── package.json      # Dependencies (paper, reanimated, icons, etc.)
+│           ├── tsconfig.json     # UI package tsconfig
+│           └── src/
+│               ├── assets/fonts/ # Inter TTF static font assets
+│               ├── theme/        # Custom typography & color configurations
+│               ├── components/   # 27 custom reusable UI components
+│               └── index.ts      # Package exports
 ```
+
+## 📦 Monorepo Workspace Packages
+
+This template is configured as a monorepo utilizing **Yarn Workspaces**. Dependencies and code assets are structured into local packages:
+
+1. **`@app/core`** (`packages/core/`):
+   - Handles all business logic, local state management, network client logic, localization configuration, storage snapshots, downloader engine, and crypto functions.
+   - External library dependencies (such as `mobx-state-tree`, `axios`, `crypto-js`, `react-native-mmkv`) are declared inside `packages/core/package.json`.
+   - Accessible via the package alias `@app/core` across all workspaces.
+
+2. **`@app/ui`** (`packages/ui/`):
+   - Houses all 27 custom reusable components, layout utilities (`Row`, `Col`), themes, font settings, and the Inter TTF assets.
+   - Depends on `@app/core` to consume theme/language states.
+   - Accessible via the package alias `@app/ui` across all workspaces.
+
+3. **React Native Main App**:
+   - The root of the initialized workspace targets the platform builders (`android/`, `ios/`) and the app views (`src/screens/`, `src/navigation/`).
+   - Resolves `@app/core` and `@app/ui` via local workspace symlinks.
+
 
 ---
 
@@ -52,7 +84,7 @@ This template separates logic from presentation using the **MVVM (Model-View-Vie
 
 ## 💎 Custom Reusable Components Reference
 
-Here is a reference of all **26 custom components** located in `src/components/`:
+Here is a reference of all **27 custom components** located in `@app/ui` (`packages/ui/src/components/`):
 
 ### 1. `CustomButton`
 
@@ -290,7 +322,29 @@ Pick single/multiple documents utilizing `@react-native-documents/picker`.
   - `allowedTypes?: string[]` (e.g. `['application/pdf']`)
   - `label?: string`
 
-### 21. `CustomFormInput`
+### 21. `CustomDownloadButton`
+
+A high-level download trigger with full state feedback (progress bar, size calculation, cancel, and open file functions).
+
+- **Props:**
+  - `url: string` (download endpoint)
+  - `filename: string` (saved filename including extension)
+  - `label?: string` (button label)
+  - `destination?: 'documents' | 'cache'` (storage target directory)
+  - `headers?: Record<string, string>` (custom HTTP request headers)
+  - `onSuccess?: (filePath: string) => void` (callback with absolute saved path)
+  - `onError?: (error: string) => void` (callback with error details)
+  - `style?: ViewStyle`
+- **Usage:**
+  ```tsx
+  <CustomDownloadButton
+    url="https://example.com/file.pdf"
+    filename="document.pdf"
+    label="Download Document"
+  />
+  ```
+
+### 22. `CustomFormInput`
 
 Controlled text input component wrapper that integrates `CustomInput` with React Hook Form.
 
@@ -305,7 +359,7 @@ Controlled text input component wrapper that integrates `CustomInput` with React
   - `rightIcon?: string`
   - `disabled?: boolean`
 
-### 22. `CustomFormSwitch`
+### 23. `CustomFormSwitch`
 
 Controlled switch component wrapper that integrates `CustomSwitch` with React Hook Form.
 
@@ -316,7 +370,7 @@ Controlled switch component wrapper that integrates `CustomSwitch` with React Ho
   - `label: string`
   - `disabled?: boolean`
 
-### 23. `CustomFormDropdown`
+### 24. `CustomFormDropdown`
 
 Controlled dropdown select component wrapper that integrates `CustomDropdown` with React Hook Form.
 
@@ -343,7 +397,7 @@ Controlled dropdown select component wrapper that integrates `CustomDropdown` wi
   />
   ```
 
-### 24. `CustomFormFilePicker`
+### 25. `CustomFormFilePicker`
 
 Controlled document picker component wrapper that integrates `CustomFilePicker` with React Hook Form, exposing errors via Paper's `HelperText`.
 
@@ -355,7 +409,7 @@ Controlled document picker component wrapper that integrates `CustomFilePicker` 
   - `allowedTypes?: string[]`
   - `label?: string`
 
-### 25. `Row` & 26. `Col` (Grid System)
+### 26. `Row` & 27. `Col` (Grid System)
 
 Grid systems built for flex partitioning.
 
@@ -429,7 +483,7 @@ The template utilizes **React Hook Form** to manage form states and validate inp
 
 ## ⚡ State Management (MobX-State-Tree)
 
-All stores are declared under `src/store/` as MST models:
+All stores are declared under `packages/core/src/store/` (exposed via `@app/core`):
 
 - **`AuthStore.ts`**: Handles authentication states and login/logout action sequences.
 - **`ThemeStore.ts`**: Manages light/dark mode selection.
@@ -437,7 +491,7 @@ All stores are declared under `src/store/` as MST models:
 
 ### RootStore & Snapshots (Automatic Persistence)
 
-In `src/store/index.tsx`, the `RootStore` combined model binds all sub-stores. We leverage MST's native snapshots:
+In `packages/core/src/store/index.tsx`, the `RootStore` combined model binds all sub-stores. We leverage MST's native snapshots:
 
 - **On Startup:** The complete store tree is loaded synchronously from MMKV and instantiated:
   ```typescript
@@ -457,7 +511,7 @@ In `src/store/index.tsx`, the `RootStore` combined model binds all sub-stores. W
 
 ## 🛜 Offline Caching System
 
-The template implements a robust cache manager `src/utils/offlineCache.ts` wrapping MMKV:
+The template implements a robust cache manager in `packages/core/src/utils/offlineCache.ts` (exposed via `@app/core`):
 
 - `offlineCache.set(key, data, expireInMinutes)`: Save data to cache with a custom TTL.
 - `offlineCache.get(key)`: Retrieve cache (returns `null` if expired).
@@ -468,7 +522,7 @@ The template implements a robust cache manager `src/utils/offlineCache.ts` wrapp
 
 ## 🌐 API Networking (Axios & Optional Encryption)
 
-The Axios client wrapper in `src/network/apiClient.ts` includes:
+The Axios client wrapper in `packages/core/src/network/apiClient.ts` (exposed via `@app/core`) includes:
 
 - **Automatic Headers:** Injects authorization headers if `authStore.authToken` is populated.
 - **Auto Logout:** Automatically logs the user out if a request returns a `401 Unauthorized` status.
@@ -480,7 +534,7 @@ The Axios client wrapper in `src/network/apiClient.ts` includes:
 Encryption is powered by `crypto-js` (fully functional on JS-only layers without native link bindings).
 
 1. **Global Toggles (Off by Default):**
-   In `src/network/apiClient.ts`, you can configure the global switches:
+   In `packages/core/src/network/apiClient.ts`, you can configure the global switches:
 
    ```typescript
    export const IS_API_ENCRYPTION_ENABLED = false; // Turn on/off request encryption

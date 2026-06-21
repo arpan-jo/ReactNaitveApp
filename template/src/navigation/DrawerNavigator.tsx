@@ -6,10 +6,10 @@ import SettingsScreen from '../screens/settings/SettingsScreen';
 import { View, StyleSheet } from 'react-native';
 import { Avatar, Text, Button, useTheme, Divider } from 'react-native-paper';
 import { observer } from 'mobx-react-lite';
-import { useStores } from '../store';
+import { useStores } from '@app/core';
 import { useTranslation } from 'react-i18next';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { fontFamilies } from '../theme/typography';
+import { fontFamilies } from '@app/ui';
 
 export type DrawerParamList = {
   MainTabs: undefined;

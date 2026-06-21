@@ -5,7 +5,7 @@ import { useTheme } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import { PostsTab } from '../screens/home/PostsTab';
 import { TrendingTab } from '../screens/home/TrendingTab';
-import { fontFamilies } from '../theme/typography';
+import { fontFamilies } from '@app/ui';
 
 export type HomeTopTabParamList = {
   PostsTab: undefined;

@@ -6,20 +6,22 @@ import { observer } from 'mobx-react-lite';
 import { DrawerNavigationProp } from '@react-navigation/drawer';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { CustomHeader } from '../../components/CustomHeader';
-import { CustomCard } from '../../components/CustomCard';
-import { CustomProgressBar } from '../../components/CustomProgressBar';
-import { CustomChip } from '../../components/CustomChip';
-import { CustomSwitch } from '../../components/CustomSwitch';
-import { CustomListItem } from '../../components/CustomListItem';
-import { CustomBottomSheet } from '../../components/CustomBottomSheet';
-import { CustomButton } from '../../components/CustomButton';
-import { CustomFilePicker } from '../../components/CustomFilePicker';
-import { CustomDropdown } from '../../components/CustomDropdown';
-import { CustomDownloadButton } from '../../components/CustomDownloadButton';
-import Row from '../../components/Row';
-import Col from '../../components/Col';
-import { fontFamilies } from '../../theme/typography';
+import {
+  CustomHeader,
+  CustomCard,
+  CustomProgressBar,
+  CustomChip,
+  CustomSwitch,
+  CustomListItem,
+  CustomBottomSheet,
+  CustomButton,
+  CustomFilePicker,
+  CustomDropdown,
+  CustomDownloadButton,
+  Row,
+  Col,
+  fontFamilies,
+} from '@app/ui';
 import { DrawerParamList } from '../../navigation/DrawerNavigator';
 
 const CHIP_STATUSES = ['All', 'Active', 'Pending', 'Archived'] as const;
@@ -216,8 +218,8 @@ export const DashboardScreen = observer(() => {
           filename="sample.pdf"
           label="Download Sample PDF"
           destination="documents"
-          onSuccess={(path) => console.log('Saved to:', path)}
-          onError={(err) => console.warn('Download error:', err)}
+          onSuccess={(path: string) => console.log('Saved to:', path)}
+          onError={(err: string) => console.warn('Download error:', err)}
           style={styles.downloadBtn}
         />
 

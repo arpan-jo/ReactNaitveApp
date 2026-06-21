@@ -1,10 +1,10 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { observer } from 'mobx-react-lite';
-import { useStores } from '../store';
+import { useStores } from '@app/core';
 import AuthStackNavigator from './AuthStackNavigator';
 import DrawerNavigator from './DrawerNavigator';
-import { NavigationLightTheme, NavigationDarkTheme } from '../theme';
+import { NavigationLightTheme, NavigationDarkTheme } from '@app/ui';
 import { navigationRef } from './navigationRef';
 
 const linking = {
