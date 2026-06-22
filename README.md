@@ -631,6 +631,98 @@ npx uri-scheme open "myAppName://profile" --ios
 npx uri-scheme open "https://myAppName.com/main/dashboard" --ios
 ```
 
+## ➕ How to Add a New Workspace Package (Module)
+
+To extend the monorepo by adding a new local workspace package (e.g. `@app/features` or `@app/services`), follow these steps:
+
+### 1. Create the Package Folder Structure
+Create a new subdirectory under `packages/` with a `src` folder and entrypoint file:
+```bash
+mkdir -p packages/features/src
+touch packages/features/src/index.ts
+```
+
+### 2. Configure `package.json`
+Create `packages/features/package.json` with the following configuration:
+```json
+{
+  "name": "@app/features",
+  "version": "0.0.1",
+  "private": true,
+  "main": "src/index.ts",
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "dependencies": {}
+}
+```
+*Note: Make sure `"name"` is prefixed with your workspace scope (e.g. `@app/`) and `"private": true` is specified.*
+
+### 3. Configure `tsconfig.json`
+Create `packages/features/tsconfig.json` so that the package compiler extends the root rules:
+```json
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src"
+  },
+  "include": ["src/**/*"]
+}
+```
+
+### 4. Register Path Aliases
+To enable module resolution and absolute imports in the IDE and during compilation without manual path linking, register the new package in the root `_tsconfig.json` under `compilerOptions.paths`:
+```json
+    "paths": {
+      "@app/core": ["packages/core/src"],
+      "@app/ui": ["packages/ui/src"],
+      "@app/features": ["packages/features/src"]
+    }
+```
+
+### 5. Add Export Definitions
+In the entrypoint `packages/features/src/index.ts`, export the public modules and components of this package:
+```typescript
+// Example:
+// export * from './components/MyFeature';
+```
+
+### 6. Install and Link the Package
+Run the workspace installation command from the project root to link the new workspace:
+```bash
+yarn install
+```
+This automatically symlinks `@app/features` under `node_modules/@app/features` using Yarn Workspaces.
+
+### 7. Import and Use the Package
+To use this new package in the main React Native application or inside another package:
+1. Reference it in dependencies:
+   - If using it in the main application, add `@app/features` under `dependencies` in the root `package.json`:
+     ```json
+     "@app/features": "*"
+     ```
+   - If using it inside another package (e.g. `@app/ui`), add it to that package's `dependencies` or `peerDependencies`.
+2. Import modules absolutely:
+   ```tsx
+   import { MyFeatureComponent } from '@app/features';
+   ```
+
+### 8. Installing External npm Packages to a Specific Workspace Package
+To add dependencies directly to a specific workspace package (e.g. adding `lodash` to `@app/core`), run the following command from the monorepo root:
+```bash
+yarn workspace <workspace-name> add <package-name>
+# Example:
+yarn workspace @app/core add lodash
+```
+
+To add devDependencies (such as type definitions) to a workspace package:
+```bash
+yarn workspace <workspace-name> add -D <package-name>
+# Example:
+yarn workspace @app/core add -D @types/lodash
+```
+
 ---
 
 ## ⚙️ Initializing a New Project
