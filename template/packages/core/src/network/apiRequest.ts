@@ -37,7 +37,7 @@ export async function apiRequest<TResponse = any, TData = any>({
   }
 
   const response = await apiClient.request<TResponse>(config);
-  return response.data;
+  return response?.data;
 }
 
 export default apiRequest;

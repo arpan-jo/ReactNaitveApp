@@ -126,7 +126,7 @@ export const CustomDatePicker = memo<CustomDatePickerProps>(function CustomDateP
       {/* iOS Picker Dialog */}
       {Platform.OS === 'ios' && (
         <Portal>
-          <Dialog visible={showIosDialog} onDismiss={handleIosCancel} style={[styles.dialog, { backgroundColor: theme.colors.elevation.level3 }]}>
+          <Dialog visible={showIosDialog} onDismiss={handleIosCancel} style={[styles.dialog, { backgroundColor: theme.colors?.elevation?.level3 || theme.colors?.surface }]}>
             <Dialog.Title style={styles.dialogTitle}>{label}</Dialog.Title>
             <Dialog.Content style={styles.dialogContent}>
               <DateTimePicker
@@ -136,7 +136,7 @@ export const CustomDatePicker = memo<CustomDatePickerProps>(function CustomDateP
                 onChange={handleIosChange}
                 minimumDate={minimumDate}
                 maximumDate={maximumDate}
-                textColor={theme.colors.onSurface}
+                textColor={theme.colors?.onSurface}
               />
             </Dialog.Content>
             <Dialog.Actions>

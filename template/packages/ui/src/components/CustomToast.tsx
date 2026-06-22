@@ -12,11 +12,12 @@ export const CustomToast = memo(
     const { toastStore } = useStores();
 
     const getBackgroundColor = () => {
-      switch (toastStore.type) {
+      const type = toastStore?.type || 'info';
+      switch (type) {
         case 'success':
           return '#4CAF50';
         case 'error':
-          return theme.colors.error || '#D32F2F';
+          return theme.colors?.error || '#D32F2F';
         case 'warning':
           return '#FF9800';
         case 'info':
@@ -26,7 +27,8 @@ export const CustomToast = memo(
     };
 
     const getIconName = () => {
-      switch (toastStore.type) {
+      const type = toastStore?.type || 'info';
+      switch (type) {
         case 'success':
           return 'check-circle-outline';
         case 'error':
@@ -39,17 +41,21 @@ export const CustomToast = memo(
       }
     };
 
+    const visible = toastStore?.visible ?? false;
+    const duration = toastStore?.duration ?? 3000;
+    const message = toastStore?.message || '';
+
     return (
       <Snackbar
-        visible={toastStore.visible}
-        onDismiss={() => toastStore.hide()}
-        duration={toastStore.duration}
+        visible={visible}
+        onDismiss={() => toastStore?.hide()}
+        duration={duration}
         style={[styles.snackbar, { backgroundColor: getBackgroundColor() }]}
         wrapperStyle={styles.wrapper}
       >
         <View style={styles.content}>
           <Icon name={getIconName()} size={20} color="#ffffff" style={styles.icon} />
-          <Text style={styles.messageText}>{toastStore.message}</Text>
+          <Text style={styles.messageText}>{message}</Text>
         </View>
       </Snackbar>
     );
