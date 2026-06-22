@@ -302,7 +302,30 @@ A high-level download trigger with full state feedback (progress bar, size calcu
     />
     ```
 
-### 22. `CustomFormInput`
+### 22. `CustomDatePicker`
+Wraps `@react-native-community/datetimepicker` with high-level platform logic (native picker on Android, Dialog spinner on iOS).
+*   **Props:**
+    *   `label: string`
+    *   `value?: Date`
+    *   `onChange?: (date: Date) => void`
+    *   `mode?: 'date' | 'time' | 'datetime'`
+    *   `placeholder?: string`
+    *   `error?: string`
+    *   `disabled?: boolean`
+    *   `minimumDate?: Date`
+    *   `maximumDate?: Date`
+    *   `formatString?: (date: Date) => string`
+*   **Usage:**
+    ```tsx
+    <CustomDatePicker
+      label="Birth Date"
+      value={birthDate}
+      onChange={setBirthDate}
+      mode="date"
+    />
+    ```
+
+### 23. `CustomFormInput`
 Controlled text input component wrapper that integrates `CustomInput` with React Hook Form.
 *   **Props:**
     *   `name: string` (RHF register key)
@@ -315,7 +338,7 @@ Controlled text input component wrapper that integrates `CustomInput` with React
     *   `rightIcon?: string`
     *   `disabled?: boolean`
 
-### 23. `CustomFormSwitch`
+### 24. `CustomFormSwitch`
 Controlled switch component wrapper that integrates `CustomSwitch` with React Hook Form.
 *   **Props:**
     *   `name: string` (RHF register key)
@@ -324,7 +347,7 @@ Controlled switch component wrapper that integrates `CustomSwitch` with React Ho
     *   `label: string`
     *   `disabled?: boolean`
 
-### 24. `CustomFormDropdown`
+### 25. `CustomFormDropdown`
 Controlled dropdown select component wrapper that integrates `CustomDropdown` with React Hook Form.
 *   **Props:**
     *   `name: string` (RHF register key)
@@ -349,7 +372,7 @@ Controlled dropdown select component wrapper that integrates `CustomDropdown` wi
     />
     ```
 
-### 25. `CustomFormFilePicker`
+### 26. `CustomFormFilePicker`
 Controlled document picker component wrapper that integrates `CustomFilePicker` with React Hook Form, exposing errors via Paper's `HelperText`.
 *   **Props:**
     *   `name: string` (RHF register key)
@@ -359,7 +382,20 @@ Controlled document picker component wrapper that integrates `CustomFilePicker` 
     *   `allowedTypes?: string[]`
     *   `label?: string`
 
-### 26. `Row` & 27. `Col` (Grid System)
+### 27. `CustomFormDatePicker`
+Controlled date picker component wrapper that integrates `CustomDatePicker` with React Hook Form.
+*   **Props:**
+    *   `name: string` (RHF register key)
+    *   `control: Control<any>` (RHF control context)
+    *   `rules?: RegisterOptions` (validation constraints)
+    *   `label: string`
+    *   `mode?: 'date' | 'time' | 'datetime'`
+    *   `placeholder?: string`
+    *   `disabled?: boolean`
+    *   `minimumDate?: Date`
+    *   `maximumDate?: Date`
+
+### 28. `Row` & 29. `Col` (Grid System)
 Grid systems built for flex partitioning.
 *   **Row Props:**
     *   `alignItems?: 'flex-start' | 'flex-end' | 'center' | 'stretch'`

@@ -10,8 +10,9 @@
   },
   "dependencies": {
     "@app/core": "*",
-    "react-hook-form": "^7.79.0",
+    "@react-native-community/datetimepicker": "^9.1.0",
     "@react-native-documents/picker": "^12.0.1",
+    "react-hook-form": "^7.79.0",
     "react-native-reanimated": "^4.4.1",
     "react-native-safe-area-context": "^5.8.0",
     "react-native-screens": "^4.25.2",
