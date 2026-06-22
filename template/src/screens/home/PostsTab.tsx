@@ -1,13 +1,12 @@
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
-import { StyleSheet, View, FlatList, ListRenderItem } from 'react-native';
-import { Text, useTheme } from 'react-native-paper';
+import { StyleSheet, View, ListRenderItem } from 'react-native';
+import { useTheme } from 'react-native-paper';
 import { observer } from 'mobx-react-lite';
-import { useTranslation } from 'react-i18next';
-import { useHomeViewModel, Post } from './useHomeViewModel';
-import { CustomCard, CustomSearchbar, CustomLoader } from '@app/ui';
+import { useHomeViewModel } from './useHomeViewModel';
+import { Post } from '@app/core';
+import { CustomCard, CustomSearchbar, CustomFlatList } from '@app/ui';
 
 export const PostsTab = observer(() => {
-  const { t } = useTranslation();
   const theme = useTheme();
   const viewModel = useHomeViewModel();
   const [searchQuery, setSearchQuery] = useState('');
@@ -43,32 +42,19 @@ export const PostsTab = observer(() => {
           value={searchQuery}
           onChangeText={setSearchQuery}
           placeholder="Search posts..."
-        />
+         />
       </View>
 
-      <FlatList
+      <CustomFlatList
         data={filteredPosts}
         keyExtractor={keyExtractor}
         renderItem={renderPostItem}
+        loading={viewModel.isLoading}
         refreshing={viewModel.isRefreshing}
         onRefresh={viewModel.refreshPosts}
         contentContainerStyle={styles.listContent}
-        removeClippedSubviews
-        maxToRenderPerBatch={10}
-        windowSize={10}
-        initialNumToRender={10}
-        ListEmptyComponent={
-          !viewModel.isLoading ? (
-            <View style={styles.empty}>
-              <Text style={{ color: theme.colors.outline }}>
-                {viewModel.errorMessage ?? 'No posts found'}
-              </Text>
-            </View>
-          ) : null
-        }
+        emptyText={viewModel.errorMessage ?? 'No posts found'}
       />
-
-      <CustomLoader visible={viewModel.isLoading} message={t('home.loading')} />
     </View>
   );
 });
@@ -87,10 +73,6 @@ const styles = StyleSheet.create({
   },
   card: {
     marginBottom: 4,
-  },
-  empty: {
-    alignItems: 'center',
-    padding: 32,
   },
 });
 

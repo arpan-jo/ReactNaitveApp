@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { useStores } from '@app/core';
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useStores, AuthRepository } from "@app/core";
 
 export const useLoginViewModel = () => {
   const { authStore } = useStores();
@@ -11,10 +11,10 @@ export const useLoginViewModel = () => {
     formState: { errors },
   } = useForm({
     defaultValues: {
-      email: '',
-      password: '',
+      email: "",
+      password: "",
     },
-    mode: 'onBlur',
+    mode: "onBlur",
   });
 
   const [isLoading, setIsLoading] = useState(false);
@@ -28,12 +28,10 @@ export const useLoginViewModel = () => {
       setErrorMessage(null);
 
       try {
-        // Simulate API verification call delay
-        await new Promise((resolve) => setTimeout(() => resolve(null), 1500));
-
-        authStore.login(data.email, data.email.split('@')[0], 'mock-jwt-token-xyz');
+        const result = await AuthRepository.login(data.email, data.password);
+        authStore.login(result.email, result.name, result.token);
       } catch (e: any) {
-        error = e.message || 'Login failed';
+        error = e.message || "Login failed";
         setErrorMessage(error);
       } finally {
         setIsLoading(false);

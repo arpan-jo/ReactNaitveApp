@@ -1,4 +1,5 @@
 import axios, { AxiosError, InternalAxiosRequestConfig, AxiosResponse } from 'axios';
+import { API_URL } from '@env';
 import { rootStore } from '../store';
 import { encryptData, decryptData } from '../utils/crypto';
 
@@ -17,7 +18,7 @@ export const IS_API_ENCRYPTION_ENABLED = false; // Set to true to encrypt all re
 export const IS_API_DECRYPTION_ENABLED = false; // Set to true to decrypt all responses by default
 
 export const apiClient = axios.create({
-  baseURL: 'https://jsonplaceholder.typicode.com', // mock api base
+  baseURL: API_URL || 'https://jsonplaceholder.typicode.com',
   timeout: API_TIMEOUT,
   headers: {
     'Content-Type': 'application/json',

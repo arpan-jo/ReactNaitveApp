@@ -1,6 +1,6 @@
 # React Native CLI Template (MVVM + MST + MMKV + i18n + Paper + Forms)
 
-A professional, ready-to-use React Native CLI template configured with a **purely functional architecture** (Custom Hooks for ViewModels and plain observable structures), **MobX-State-Tree (MST)** for state management, **MMKV** for secure storage, **Axios** for API queries, **i18next** for localization, **React Hook Form** for validation, and a set of **27 custom reusable UI components** built on **React Native Paper** (Material Design MD3).
+A professional, ready-to-use React Native CLI template configured with a **purely functional architecture** (Custom Hooks for ViewModels and plain observable structures), **MobX-State-Tree (MST)** for state management, **MMKV** for secure storage, **Axios** for API queries, **i18next** for localization, **React Hook Form** for validation, and a set of **31 custom reusable UI components** built on **React Native Paper** (Material Design MD3).
 
 ---
 
@@ -13,9 +13,12 @@ react-native-template/
 │   ├── index.js                  # Component registry
 │   ├── package.json              # Monorepo root configuration defining Yarn Workspaces
 │   ├── react-native.config.js    # Asset link definitions (points to packages/ui for fonts)
-│   ├── babel.config.js           # Reanimated and Worklets plugin configuration
+│   ├── babel.config.js           # Reanimated, Worklets, and Env plugin configuration
 │   ├── metro.config.js           # Metro bundler config (with symlinks support enabled)
 │   ├── tsconfig.json             # TypeScript rules (with paths aliases mapped to workspaces)
+│   ├── env.d.ts                  # TypeScript declaration file for environment variables
+│   ├── .env                      # Local environment configuration variables (git ignored)
+│   ├── .env.example              # Example environment configuration template file
 │   ├── android/                  # Android Gradle build configs (linked for icons)
 │   ├── ios/                      # iOS Xcode project configs (linked for fonts & icons)
 │   ├── src/                      # Main App source (navigation routing & screens)
@@ -35,6 +38,7 @@ react-native-template/
 │       │       ├── hooks/        # useDownload hook
 │       │       ├── store/        # MobX-State-Tree models & MMKV snapshots
 │       │       ├── network/      # Axios client configuration & endpoints
+│       │       ├── repositories/ # Repositories abstraction layer (PostRepository, AuthRepository)
 │       │       ├── utils/        # i18n, secureStorage, offlineCache, crypto, downloader
 │       │       └── index.ts      # Package exports
 │       └── ui/                   # @app/ui package (reusable UI components & themes)
@@ -43,7 +47,7 @@ react-native-template/
 │           └── src/
 │               ├── assets/fonts/ # Inter TTF static font assets
 │               ├── theme/        # Custom typography & color configurations
-│               ├── components/   # 27 custom reusable UI components
+│               ├── components/   # 31 custom reusable UI components
 │               └── index.ts      # Package exports
 ```
 
@@ -57,7 +61,7 @@ This template is configured as a monorepo utilizing **Yarn Workspaces**. Depende
    - Accessible via the package alias `@app/core` across all workspaces.
 
 2. **`@app/ui`** (`packages/ui/`):
-   - Houses all 27 custom reusable components, layout utilities (`Row`, `Col`), themes, font settings, and the Inter TTF assets.
+   - Houses all 31 custom reusable components, layout utilities (`Row`, `Col`), themes, font settings, and the Inter TTF assets.
    - Depends on `@app/core` to consume theme/language states.
    - Accessible via the package alias `@app/ui` across all workspaces.
 
@@ -68,23 +72,61 @@ This template is configured as a monorepo utilizing **Yarn Workspaces**. Depende
 
 ---
 
-## 🏛️ MVVM Architecture Flow
+## 🏛️ MVVM Architecture & Repository Flow
 
-This template separates logic from presentation using the **MVVM (Model-View-ViewModel)** design pattern, implemented in a modern functional paradigm:
+This template separates logic from presentation using the **MVVM (Model-View-ViewModel)** design pattern with a **Repository Pattern** layer, implemented in a modern functional paradigm:
 
-1. **Model (MST Stores):** Data models defined using `mobx-state-tree`.
-2. **ViewModel (Custom Hooks):** Manage state inputs, form validation, and async API tasks.
-3. **View (observer Components):** Purely functional components that invoke ViewModel hooks and observe stores.
+1. **View (observer Components):** Purely functional components that render UI, invoke ViewModel hooks, and observe stores.
+2. **ViewModel (Custom Hooks / Stores):** Manage state inputs, form validation, and query repositories for data. ViewModels do not handle caching or raw API clients directly.
+3. **Repository (Data Abstraction Layer):** Acts as the single source of truth for data operations. It decides whether to serve data from the local database cache (MMKV) or query the network API client (`apiRequest`).
+4. **Model (Data Stores & Cache Providers):** State containers (`mobx-state-tree` stores) and persistence helpers (`offlineCache`).
 
 ```
-[Store (MST Model)] <--- Updates State ---> [ViewModel (React Hook)] <--- Binds UI State ---> [View (observer Component)]
+[View (React Component)]
+          │
+          ▼
+[ViewModel (Custom Hook)]
+          │
+          ▼
+[Repository Layer (e.g. PostRepository)]  <--- Abstracts caching/fetch logic
+          │
+     ┌────┴────┐
+     ▼         ▼
+[API Client] [Offline Cache (MMKV)]
+```
+
+### 📂 Directory Structure of Repositories
+All repositories reside in the `@app/core` package under `packages/core/src/repositories/`:
+- `PostRepository.ts`: Manages caching logic (checking MMKV first) and refresh mechanics for post objects.
+- `AuthRepository.ts`: Encapsulates authentication calls and payload processing.
+
+### 📝 Repository Code Example
+A repository abstracts data source decisions using a cache-first or network-fallback strategy:
+```typescript
+export const PostRepository = {
+  // Checks cache first, falls back to API on miss/expiration
+  getPosts: async (ttlMinutes = 10): Promise<Post[]> => {
+    return offlineCache.getOrFetch<Post[]>(
+      'posts',
+      async () => apiRequest<Post[]>({ url: ENDPOINTS.POSTS }),
+      ttlMinutes
+    );
+  },
+  
+  // Forces a fetch from network and refreshes cache
+  refreshPosts: async (ttlMinutes = 10): Promise<Post[]> => {
+    const data = await apiRequest<Post[]>({ url: ENDPOINTS.POSTS });
+    offlineCache.set('posts', data, ttlMinutes);
+    return data;
+  }
+};
 ```
 
 ---
 
 ## 💎 Custom Reusable Components Reference
 
-Here is a reference of all **27 custom components** located in `@app/ui` (`packages/ui/src/components/`):
+Here is a reference of all **31 custom components** located in `@app/ui` (`packages/ui/src/components/`):
 
 ### 1. `CustomButton`
 
