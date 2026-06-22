@@ -800,6 +800,32 @@ To create a high-performance native module utilizing React Native's New Architec
 
 ---
 
+## 🔐 Environment Variables
+
+The project utilizes `react-native-dotenv` to manage environment configurations securely and transparently in JavaScript/TypeScript layers.
+
+1. **Configuration Files**:
+   - `.env`: Contains your local environment values (git ignored).
+   - `.env.example`: Template for environment variables (version controlled).
+
+2. **Usage**:
+   Define variables inside `.env`:
+   ```env
+   API_URL=https://api.example.com
+   ```
+
+   Import them in your TS/JS files:
+   ```typescript
+   import { API_URL } from '@env';
+
+   console.log("Backend URL:", API_URL);
+   ```
+
+3. **TypeScript Support**:
+   Type declarations are registered in `env.d.ts` at the workspace root. When adding new environment variables, update `env.d.ts` to ensure full autocomplete and type safety.
+
+---
+
 ## ⚙️ Initializing a New Project
 
 Initialize a new project using the path to this template package:

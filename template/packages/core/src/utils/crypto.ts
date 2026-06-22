@@ -1,9 +1,7 @@
 import CryptoJS from 'crypto-js';
+import { API_ENCRYPTION_KEY as DEFAULT_API_KEY } from '@env';
 
-// Supply this key from a secure runtime source (e.g. fetched from your key-management
-// service or derived from a device-bound secret). Never commit a real key to source control.
-// Example: import { getApiEncryptionKey } from './keyProvider';
-export let API_ENCRYPTION_KEY = '';
+export let API_ENCRYPTION_KEY = DEFAULT_API_KEY || '';
 
 export const setEncryptionKey = (key: string) => {
   API_ENCRYPTION_KEY = key;
