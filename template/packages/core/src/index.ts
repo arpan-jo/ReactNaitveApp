@@ -17,3 +17,5 @@ export * from './utils/downloader';
 export * from './hooks/useDownload';
 export * from './repositories/PostRepository';
 export * from './repositories/AuthRepository';
+export * from './utils/documentViewer';
+

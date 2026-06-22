@@ -1,9 +1,15 @@
-import React, { useState, useCallback, useMemo } from 'react';
-import { StyleSheet, View, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
-import { Text, useTheme } from 'react-native-paper';
-import { observer } from 'mobx-react-lite';
-import { useTranslation } from 'react-i18next';
-import { useLoginViewModel } from './useLoginViewModel';
+import React, { useState, useCallback, useMemo } from "react";
+import {
+  StyleSheet,
+  View,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
+} from "react-native";
+import { Text, useTheme } from "react-native-paper";
+import { observer } from "mobx-react-lite";
+import { useTranslation } from "react-i18next";
+import { useLoginViewModel } from "./useLoginViewModel";
 import {
   CustomFormInput,
   CustomButton,
@@ -11,7 +17,7 @@ import {
   CustomLanguageToggler,
   CustomDialog,
   fontFamilies,
-} from '@app/ui';
+} from "@app/ui";
 
 export const LoginScreen = observer(() => {
   const { t } = useTranslation();
@@ -21,7 +27,9 @@ export const LoginScreen = observer(() => {
 
   const handleLogin = useCallback(async () => {
     const error = await viewModel.submitLogin();
-    if (error) { setShowErrorDialog(true); }
+    if (error) {
+      setShowErrorDialog(true);
+    }
   }, [viewModel.submitLogin]);
 
   const handleDismissError = useCallback(() => setShowErrorDialog(false), []);
@@ -48,10 +56,13 @@ export const LoginScreen = observer(() => {
 
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
       style={containerStyle}
     >
-      <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.headerActions}>
           <CustomThemeToggler />
         </View>
@@ -61,7 +72,7 @@ export const LoginScreen = observer(() => {
             React Native Template
           </Text>
           <Text variant="titleMedium" style={subtitleStyle}>
-            {t('login.subtitle')}
+            {t("login.subtitle")}
           </Text>
         </View>
 
@@ -69,15 +80,15 @@ export const LoginScreen = observer(() => {
           <CustomFormInput
             name="email"
             control={viewModel.control}
-            label={t('login.emailLabel')}
-            placeholder={t('login.emailPlaceholder')}
+            label={t("login.emailLabel")}
+            placeholder={t("login.emailPlaceholder")}
             keyboardType="email-address"
             leftIcon="email-outline"
             rules={{
-              required: t('login.invalidEmail'),
+              required: t("login.invalidEmail"),
               pattern: {
                 value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: t('login.invalidEmail'),
+                message: t("login.invalidEmail"),
               },
             }}
           />
@@ -85,15 +96,15 @@ export const LoginScreen = observer(() => {
           <CustomFormInput
             name="password"
             control={viewModel.control}
-            label={t('login.passwordLabel')}
-            placeholder={t('login.passwordPlaceholder')}
+            label={t("login.passwordLabel")}
+            placeholder={t("login.passwordPlaceholder")}
             secureTextEntry
             leftIcon="lock-outline"
             rules={{
-              required: t('login.invalidPassword'),
+              required: t("login.invalidPassword"),
               minLength: {
                 value: 6,
-                message: t('login.invalidPassword'),
+                message: t("login.invalidPassword"),
               },
             }}
           />
@@ -104,13 +115,13 @@ export const LoginScreen = observer(() => {
             loading={viewModel.isLoading}
             style={styles.button}
           >
-            {t('login.button')}
+            {t("login.button")}
           </CustomButton>
         </View>
 
         <View style={styles.languageSection}>
           <Text variant="labelLarge" style={langLabelStyle}>
-            {t('settings.languageSection')}
+            {t("settings.languageSection")}
           </Text>
           <CustomLanguageToggler />
         </View>
@@ -118,8 +129,8 @@ export const LoginScreen = observer(() => {
 
       <CustomDialog
         visible={showErrorDialog}
-        title={t('login.errorTitle')}
-        message={viewModel.errorMessage || ''}
+        title={t("login.errorTitle")}
+        message={viewModel.errorMessage || ""}
         onConfirm={handleDismissError}
         onDismiss={handleDismissError}
         showCancel={false}
@@ -138,33 +149,33 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   headerActions: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    paddingTop: 12,
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    paddingTop: 50,
   },
   logoContainer: {
-    alignItems: 'center',
+    alignItems: "center",
     marginVertical: 40,
   },
   logoText: {
     fontFamily: fontFamilies.bold,
-    textAlign: 'center',
+    textAlign: "center",
   },
   subtitle: {
     fontFamily: fontFamilies.regular,
     marginTop: 8,
-    textAlign: 'center',
+    textAlign: "center",
   },
   formContainer: {
-    width: '100%',
+    width: "100%",
     marginBottom: 30,
   },
   button: {
     marginTop: 16,
   },
   languageSection: {
-    alignItems: 'center',
-    marginTop: 'auto',
+    alignItems: "center",
+    marginTop: "auto",
   },
   langLabel: {
     fontFamily: fontFamilies.semibold,

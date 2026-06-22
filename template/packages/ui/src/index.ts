@@ -9,6 +9,8 @@ export * from './components/CustomChip';
 export * from './components/CustomDialog';
 export * from './components/CustomDivider';
 export * from './components/CustomDownloadButton';
+export * from './components/CustomDocumentViewButton';
+
 export { default as CustomDropdown } from './components/CustomDropdown';
 export * from './components/CustomFAB';
 export { default as CustomFilePicker } from './components/CustomFilePicker';

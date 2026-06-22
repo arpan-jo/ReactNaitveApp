@@ -1,6 +1,6 @@
 # React Native CLI Template (MVVM + MST + MMKV + i18n + Paper + Forms)
 
-A professional, ready-to-use React Native CLI template configured with a **purely functional architecture** (Custom Hooks for ViewModels and plain observable structures), **MobX-State-Tree (MST)** for state management, **MMKV** for secure storage, **Axios** for API queries, **i18next** for localization, **React Hook Form** for validation, and a set of **31 custom reusable UI components** built on **React Native Paper** (Material Design MD3).
+A professional, ready-to-use React Native CLI template configured with a **purely functional architecture** (Custom Hooks for ViewModels and plain observable structures), **MobX-State-Tree (MST)** for state management, **MMKV** for secure storage, **Axios** for API queries, **i18next** for localization, **React Hook Form** for validation, and a set of **32 custom reusable UI components** built on **React Native Paper** (Material Design MD3).
 
 ---
 
@@ -38,7 +38,7 @@ MyNewApp/
     │       ├── store/        # MobX-State-Tree models & MMKV snapshots
     │       ├── network/      # Axios client configuration & endpoints
     │       ├── repositories/ # Repositories abstraction layer (PostRepository, AuthRepository)
-    │       ├── utils/        # i18n, secureStorage, offlineCache, crypto, downloader
+    │       ├── utils/        # i18n, secureStorage, offlineCache, crypto, downloader, documentViewer
     │       └── index.ts      # Package exports
     └── ui/                   # @app/ui package (reusable UI components & themes)
         ├── package.json      # Dependencies (paper, reanimated, icons, etc.)
@@ -46,7 +46,7 @@ MyNewApp/
         └── src/
             ├── assets/fonts/ # Inter TTF static font assets
             ├── theme/        # Custom typography & color configurations
-            ├── components/   # 31 custom reusable UI components
+            ├── components/   # 32 custom reusable UI components
             └── index.ts      # Package exports
 ```
 
@@ -55,12 +55,12 @@ MyNewApp/
 This template is configured as a monorepo utilizing **Yarn Workspaces**. Dependencies and code assets are structured into local packages:
 
 1. **`@app/core`** (`packages/core/`):
-   - Handles all business logic, local state management, network client logic, localization configuration, storage snapshots, downloader engine, and crypto functions.
+   - Handles all business logic, local state management, network client logic, localization configuration, storage snapshots, downloader engine, documentViewer utils, and crypto functions.
    - External library dependencies (such as `mobx-state-tree`, `axios`, `crypto-js`, `react-native-mmkv`) are declared inside `packages/core/package.json`.
    - Accessible via the package alias `@app/core` across all workspaces.
 
 2. **`@app/ui`** (`packages/ui/`):
-   - Houses all 31 custom reusable components, layout utilities (`Row`, `Col`), themes, font settings, and the Inter TTF assets.
+   - Houses all 32 custom reusable components, layout utilities (`Row`, `Col`), themes, font settings, and the Inter TTF assets.
    - Depends on `@app/core` to consume theme/language states.
    - Accessible via the package alias `@app/ui` across all workspaces.
 
@@ -125,7 +125,7 @@ export const PostRepository = {
 
 ## 💎 Custom Reusable Components Reference
 
-Here is a reference of all **31 custom components** located in `@app/ui` (`packages/ui/src/components/`):
+Here is a reference of all **32 custom components** located in `@app/ui` (`packages/ui/src/components/`):
 
 ### 1. `CustomButton`
 Wraps React Native Paper's `Button` with default Inter fonts and loading states.
@@ -505,6 +505,28 @@ Highly performant custom wrapper around React Native's `FlatList`, pre-configure
       onLoadMore={fetchMoreItems}
       onRefresh={refreshItems}
       refreshing={isRefreshing}
+    />
+    ```
+
+### 32. `CustomDocumentViewButton`
+A high-level button component that manages local and remote document previews. For remote files, it handles downloading progress and error scenarios, then automatically opens the document with the native OS viewer (QuickLook on iOS / ACTION_VIEW intent on Android).
+*   **Props:**
+    *   `uri: string` (local path/URI or remote URL)
+    *   `filename?: string` (saved file name, required for remote URLs)
+    *   `label?: string` (button title in idle state, default: `'View Document'`)
+    *   `title?: string` (iOS-specific QuickLook header title, defaults to filename)
+    *   `mimeType?: string` (helps Android identify the viewing application)
+    *   `destination?: 'documents' | 'cache'` (default: `'cache'`)
+    *   `headers?: Record<string, string>` (custom HTTP request headers)
+    *   `onOpen?: () => void` (callback on successful presentation)
+    *   `onError?: (error: string) => void` (callback on load failure)
+    *   `style?: StyleProp<ViewStyle>`
+*   **Usage:**
+    ```tsx
+    <CustomDocumentViewButton
+      uri="https://jsonplaceholder.typicode.com/demo.pdf"
+      filename="demo.pdf"
+      label="Preview PDF Report"
     />
     ```
 

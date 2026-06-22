@@ -8,6 +8,7 @@
     "react-native": "*"
   },
   "dependencies": {
+    "@react-native-documents/viewer": "^4.0.0",
     "axios": "^1.18.0",
     "crypto-js": "^4.2.0",
     "i18next": "^23.15.1",
