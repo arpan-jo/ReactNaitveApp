@@ -472,6 +472,31 @@ Grid systems built for flex partitioning.
   </Row>
   ```
 
+### 30. `CustomToast`
+
+Global toast notification overlay, subscribing automatically to the `@app/core` `ToastStore`.
+
+- **Triggering / Usage:**
+  ```typescript
+  import { useStores } from '@app/core';
+  const { toastStore } = useStores();
+
+  // Show default info Toast
+  toastStore.show("Connecting to server...");
+
+  // Show success Toast
+  toastStore.show("Profile saved successfully!", "success");
+
+  // Show error Toast
+  toastStore.show("Failed to update profile.", "error");
+
+  // Show warning Toast
+  toastStore.show("Please enter a valid phone number.", "warning");
+
+  // Show Toast with custom duration (e.g. 5 seconds)
+  toastStore.show("Long running process started.", "info", 5000);
+  ```
+
 ---
 
 ## 📝 Form Handling & Validation (React Hook Form)

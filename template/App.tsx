@@ -6,7 +6,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { observer } from "mobx-react-lite";
 import { StoreProvider, useStores } from "@app/core";
 import AppNavigator from "./src/navigation/AppNavigator";
-import { AppLightTheme, AppDarkTheme } from "@app/ui";
+import { AppLightTheme, AppDarkTheme, CustomToast } from "@app/ui";
 
 const AppContent = observer(() => {
   const { themeStore } = useStores();
@@ -20,6 +20,7 @@ const AppContent = observer(() => {
         barStyle={themeStore.isDarkMode ? "light-content" : "dark-content"}
       />
       <AppNavigator />
+      <CustomToast />
     </PaperProvider>
   );
 });

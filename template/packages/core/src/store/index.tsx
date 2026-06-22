@@ -3,6 +3,7 @@ import { types, onSnapshot } from 'mobx-state-tree';
 import { AuthStore } from './AuthStore';
 import { ThemeStore } from './ThemeStore';
 import { LanguageStore } from './LanguageStore';
+import { ToastStore } from './ToastStore';
 import { storage } from '../utils/secureStorage';
 import i18next from '../utils/i18n';
 
@@ -12,6 +13,7 @@ export const RootStore = types.model('RootStore', {
   authStore: types.optional(AuthStore, {}),
   themeStore: types.optional(ThemeStore, {}),
   languageStore: types.optional(LanguageStore, {}),
+  toastStore: types.optional(ToastStore, {}),
 });
 
 // Load saved snapshot state from MMKV
@@ -36,7 +38,8 @@ if (rootStore.languageStore.language) {
 // Sync updates to MMKV automatically
 onSnapshot(rootStore, (snapshot) => {
   try {
-    storage.set(ROOT_STORAGE_KEY, JSON.stringify(snapshot));
+    const { toastStore, ...persistentSnapshot } = snapshot;
+    storage.set(ROOT_STORAGE_KEY, JSON.stringify(persistentSnapshot));
   } catch (e) {
     console.warn('[RootStore] Failed to save snapshot to MMKV:', e);
   }

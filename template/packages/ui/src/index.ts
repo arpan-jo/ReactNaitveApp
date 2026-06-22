@@ -29,5 +29,7 @@ export { default as CustomDatePicker } from './components/CustomDatePicker';
 export * from './components/CustomDatePicker';
 export { default as CustomFormDatePicker } from './components/CustomFormDatePicker';
 export * from './components/CustomFormDatePicker';
+export { default as CustomToast } from './components/CustomToast';
+export * from './components/CustomToast';
 export * from './theme';
 export * from './theme/typography';
