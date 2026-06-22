@@ -658,6 +658,87 @@ yarn workspace <workspace-name> add -D <package-name>
 yarn workspace @app/core add -D @types/lodash
 ```
 
+### 9. Working with Native Code (External Packages, Custom Modules & Scaffolding)
+
+When working in a Yarn Workspaces monorepo, managing native code dependencies or writing custom native modules requires a few additional steps to ensure React Native's autolinking finds and builds the native sources.
+
+#### Scenario A: Adding an External npm Package with Native Code
+If you want to install an external library that contains native code (e.g. `react-native-device-info`, `react-native-video`) to be used inside your custom workspace package (e.g. `@app/core`):
+
+1. **Install the package to the workspace**:
+   Run the command from the monorepo root:
+   ```bash
+   yarn workspace @app/core add react-native-device-info
+   ```
+2. **Re-run root installation**:
+   Ensure dependencies are linked across the workspace:
+   ```bash
+   yarn install
+   ```
+3. **Link Native CocoaPods (iOS only)**:
+   Navigate to the native `ios/` folder at the root of the project and run CocoaPods linking:
+   ```bash
+   cd ios && pod install && cd ..
+   ```
+4. **Rebuild the Native Binaries**:
+   Since the library contains native code, you must recompile the Android/iOS apps instead of relying on JavaScript hot reloads:
+   ```bash
+   yarn android
+   # or
+   yarn ios
+   ```
+
+#### Scenario B: Scaffolding a New Local Native Package with `create-react-native-library`
+If you want to create a brand-new native module or library as a standalone workspace package automatically (without writing any native boilerplate or configuration files manually):
+
+1. **Run the Scaffolder**:
+   Run the CLI command from the project root and specify the target path inside your `packages/` directory:
+   ```bash
+   npx create-react-native-library@latest packages/my-new-module
+   ```
+2. **Respond to the Interactive Prompts**:
+   - **What is the name of the package?** Specify `@app/my-new-module` (using the `@app/` monorepo scope prefix).
+   - **What kind of library?** Select the type (e.g., Native module in Swift/Kotlin or Kotlin/Objective-C).
+   - **Do you want to generate an example app?** **Select "No"** (uncheck it), because we already have the main React Native application at the workspace root, and we don't want a nested example application inside our `packages/` directory.
+3. **Register in Root Dependencies**:
+   Add the new package to your dependencies in the root `package.json`:
+   ```json
+   "@app/my-new-module": "*"
+   ```
+4. **Configure Path Aliases**:
+   Add the package alias to the root `_tsconfig.json` (and `tsconfig.json`) under `compilerOptions.paths` so TypeScript resolves imports:
+   ```json
+   "@app/my-new-module": ["packages/my-new-module/src"]
+   ```
+5. **Autolink and Link**:
+   Run `yarn install` at the project root to link the workspace, and link the native iOS pods:
+   ```bash
+   yarn install
+   cd ios && pod install && cd ..
+   ```
+6. **Rebuild the App**:
+   Recompile your application to load the native module:
+   ```bash
+   yarn android
+   # or
+   yarn ios
+   ```
+
+#### Scenario C: Adding a TurboModule (New Architecture)
+To create a high-performance native module utilizing React Native's New Architecture (JSI / TurboModules) using scaffolding:
+
+1. **Run the Scaffolder**:
+   Run the generator from the project root and specify the target path inside your `packages/` directory:
+   ```bash
+   npx create-react-native-library@latest packages/my-turbo-module
+   ```
+2. **Respond to the Interactive Prompts**:
+   - **What is the name of the package?** Specify `@app/my-turbo-module` (using the `@app/` monorepo scope prefix).
+   - **What kind of library?** Select **TurboModule** (or Fabric component).
+   - **Do you want to generate an example app?** **Select "No"** (uncheck it).
+3. **Register, Autolink, and Link**:
+   Follow steps 3 to 6 from Scenario B to add the module to root dependencies, configure TypeScript path aliases, link native CocoaPods (`pod install`), and rebuild your application.
+
 ---
 
 ## ⚙️ Initializing a New Project
