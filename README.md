@@ -497,6 +497,34 @@ Global toast notification overlay, subscribing automatically to the `@app/core` 
   toastStore.show("Long running process started.", "info", 5000);
   ```
 
+### 31. `CustomFlatList`
+
+Highly performant custom wrapper around React Native's `FlatList`, pre-configured with rendering optimizations and built-in scroll states.
+
+- **Props:**
+  - `data: T[] | null | undefined`
+  - `renderItem: ListRenderItem<T>`
+  - `loading?: boolean` (initial loading spinner)
+  - `loadingMore?: boolean` (pagination bottom spinner)
+  - `onLoadMore?: () => void` (onEndReached trigger)
+  - `onRefresh?: () => void` (pull-to-refresh trigger)
+  - `refreshing?: boolean`
+  - `emptyText?: string`
+  - `emptyIcon?: string`
+  - `emptyComponent?: React.ReactNode`
+- **Usage:**
+  ```tsx
+  <CustomFlatList
+    data={items}
+    renderItem={({ item }) => <Text>{item.title}</Text>}
+    loading={isLoading}
+    loadingMore={isFetchingMore}
+    onLoadMore={fetchMoreItems}
+    onRefresh={refreshItems}
+    refreshing={isRefreshing}
+  />
+  ```
+
 ---
 
 ## 📝 Form Handling & Validation (React Hook Form)

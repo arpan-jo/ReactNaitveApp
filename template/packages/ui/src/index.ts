@@ -31,5 +31,7 @@ export { default as CustomFormDatePicker } from './components/CustomFormDatePick
 export * from './components/CustomFormDatePicker';
 export { default as CustomToast } from './components/CustomToast';
 export * from './components/CustomToast';
+export { default as CustomFlatList } from './components/CustomFlatList';
+export * from './components/CustomFlatList';
 export * from './theme';
 export * from './theme/typography';
