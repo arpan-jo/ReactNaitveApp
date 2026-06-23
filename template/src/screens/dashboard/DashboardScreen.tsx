@@ -6,6 +6,7 @@ import { observer } from 'mobx-react-lite';
 import { DrawerNavigationProp } from '@react-navigation/drawer';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
+import { useDocumentViewer } from '@app/core';
 import {
   CustomHeader,
   CustomCard,
@@ -50,6 +51,8 @@ export const DashboardScreen = observer(() => {
   const [showBottomSheet, setShowBottomSheet] = useState(false);
   const [selectedPriority, setSelectedPriority] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
+  const [pickedFile, setPickedFile] = useState<{ uri: string; name: string } | null>(null);
+  const { view: viewDoc, isDownloading, progress, error: viewerError } = useDocumentViewer();
 
   const handleOpenDrawer = useCallback(() => navigation.openDrawer(), [navigation]);
   const handleSwitchChange = useCallback((val: boolean) => setSwitchValue(val), []);
@@ -192,18 +195,78 @@ export const DashboardScreen = observer(() => {
           items={CATEGORY_ITEMS}
         />
 
-        {/* Custom File Picker Demo */}
+        {/* Custom File Picker & Document Viewer Demo */}
         <Text
           variant="titleMedium"
           style={[styles.subtitle, { marginTop: 16 }]}
         >
-          File Upload Demonstration
+          Document Viewer & Upload Demonstration
         </Text>
+        
+        {/* Progress indicator during remote viewing download */}
+        {isDownloading && (
+          <View style={{ marginVertical: 8 }}>
+            <Text variant="bodySmall">Downloading document... {Math.round(progress * 100)}%</Text>
+            <CustomProgressBar progress={progress} style={{ marginTop: 4 }} />
+          </View>
+        )}
+
+        {viewerError && (
+          <Text style={{ color: theme.colors.error, marginVertical: 8 }}>
+            Error opening document: {viewerError}
+          </Text>
+        )}
+
         <CustomFilePicker
-          label="Pick a PDF or Image"
-          onFilePicked={(files) => console.log('Picked files:', files)}
+          label="Pick a PDF or Image to Preview"
+          onFilePicked={(files) => {
+            console.log('Picked files:', files);
+            if (files.length > 0) {
+              setPickedFile({ uri: files[0].uri, name: files[0].name });
+            } else {
+              setPickedFile(null);
+            }
+          }}
           allowedTypes={['application/pdf', 'image/*']}
         />
+
+        {/* List of files to demonstrate programmatic viewing */}
+        <Card style={[styles.card, { marginVertical: 8 }]} mode="contained">
+          <Card.Title title="Available Documents (Click item to preview)" titleStyle={{ fontFamily: fontFamilies.semibold, fontSize: 14 }} />
+          <Card.Content>
+            {/* Clickable Remote File */}
+            <CustomListItem
+              title="Remote Sample Document"
+              description="Click to download and preview sample.pdf"
+              leftIcon="file-pdf-box"
+              rightType="arrow"
+              onPress={() => {
+                viewDoc({
+                  uri: 'https://www.africau.edu/images/default/sample.pdf',
+                  filename: 'sample.pdf',
+                  title: 'Remote Sample PDF',
+                }).catch((err) => console.warn(err));
+              }}
+            />
+
+            {/* Clickable Locally Picked File (if any) */}
+            {pickedFile && (
+              <CustomListItem
+                title={`Picked File: ${pickedFile.name}`}
+                description="Click to preview the selected local file"
+                leftIcon="file-image-outline"
+                rightType="arrow"
+                onPress={() => {
+                  viewDoc({
+                    uri: pickedFile.uri,
+                    filename: pickedFile.name,
+                    title: pickedFile.name,
+                  }).catch((err) => console.warn(err));
+                }}
+              />
+            )}
+          </Card.Content>
+        </Card>
 
         {/* Download Demo */}
         <Text

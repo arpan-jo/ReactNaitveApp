@@ -18,4 +18,6 @@ export * from './hooks/useDownload';
 export * from './repositories/PostRepository';
 export * from './repositories/AuthRepository';
 export * from './utils/documentViewer';
+export * from './hooks/useDocumentViewer';
+
 
