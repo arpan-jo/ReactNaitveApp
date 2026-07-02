@@ -2,6 +2,11 @@
 
 A professional, ready-to-use React Native CLI template configured with a **purely functional architecture** (Custom Hooks for ViewModels and plain observable structures), **MobX-State-Tree (MST)** for state management, **MMKV** for secure storage, **Axios** for API queries, **i18next** for localization, **React Hook Form** for validation, and a set of **31 custom reusable UI components** built on **React Native Paper** (Material Design MD3).
 
+## 🤖 AI-Assisted Development
+To optimize token costs, reduce development time, and maintain strict null safety when using Generative AI agents and assistants (Claude, Cursor, Gemini, ChatGPT), please refer to:
+*   [AI Agent & Developer Guidelines](file:///home/arpan/react-native-template/template/AI_DEVELOPMENT_GUIDE.md)
+*   [Workspace Coding Instructions (.instructions.md)](file:///home/arpan/react-native-template/template/.instructions.md)
+
 ---
 
 ## 📂 Project Structure & File Guide
