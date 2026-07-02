@@ -71,17 +71,21 @@ export const DrawerNavigator = () => {
   const theme = useTheme();
 
   const renderHomeIcon = useCallback(
-    ({ color, size }) => <Icon name="home-outline" color={color} size={size} />,
+    ({ color, size }: { color: string; size: number }) => (
+      <Icon name="home-outline" color={color} size={size} />
+    ),
     [],
   );
   const renderProfileIcon = useCallback(
-    ({ color, size }) => (
+    ({ color, size }: { color: string; size: number }) => (
       <Icon name="account-outline" color={color} size={size} />
     ),
     [],
   );
   const renderSettingsIcon = useCallback(
-    ({ color, size }) => <Icon name="cog-outline" color={color} size={size} />,
+    ({ color, size }: { color: string; size: number }) => (
+      <Icon name="cog-outline" color={color} size={size} />
+    ),
     [],
   );
 
