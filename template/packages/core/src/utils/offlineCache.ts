@@ -39,7 +39,8 @@ export const offlineCache = {
       }
 
       const entry: CacheEntry<T> = JSON.parse(saved);
-      const isExpired = entry.expiry > 0 && Date.now() - entry.timestamp > entry.expiry;
+      const isExpired =
+        entry.expiry > 0 && Date.now() - entry.timestamp > entry.expiry;
 
       if (isExpired) {
         // Clear expired entry
@@ -48,7 +49,7 @@ export const offlineCache = {
       }
 
       return entry.data;
-    } catch (e) {
+    } catch {
       return null;
     }
   },
@@ -65,7 +66,7 @@ export const offlineCache = {
       }
       const entry: CacheEntry<T> = JSON.parse(saved);
       return entry.data;
-    } catch (e) {
+    } catch {
       return null;
     }
   },
@@ -83,7 +84,7 @@ export const offlineCache = {
    */
   clearAll: () => {
     const keys = storage.getAllKeys();
-    keys.forEach((key) => {
+    keys.forEach(key => {
       if (key.startsWith('cache_')) {
         storage.remove(key);
       }
@@ -98,7 +99,7 @@ export const offlineCache = {
   getOrFetch: async <T>(
     key: string,
     fetchFn: () => Promise<T>,
-    expireInMinutes: number = 60
+    expireInMinutes: number = 60,
   ): Promise<T> => {
     // 1. Try valid cache first
     const cachedData = offlineCache.get<T>(key);
@@ -119,7 +120,9 @@ export const offlineCache = {
       const expiredCache = offlineCache.getExpiredFallback<T>(key);
       if (expiredCache !== null) {
         if (__DEV__) {
-          console.log(`[Offline Cache] Fetch failed. Serving expired fallback for key "${key}"`);
+          console.log(
+            `[Offline Cache] Fetch failed. Serving expired fallback for key "${key}"`,
+          );
         }
         return expiredCache;
       }

@@ -36,9 +36,12 @@ if (rootStore.languageStore.language) {
 }
 
 // Sync updates to MMKV automatically
-onSnapshot(rootStore, (snapshot) => {
+onSnapshot(rootStore, snapshot => {
   try {
     const { toastStore, ...persistentSnapshot } = snapshot;
+    // Keep toastStore out of persistent snapshot but acknowledge variable to
+    // satisfy lint rules that prevent unused assignments.
+    void toastStore;
     storage.set(ROOT_STORAGE_KEY, JSON.stringify(persistentSnapshot));
   } catch (e) {
     console.warn('[RootStore] Failed to save snapshot to MMKV:', e);
@@ -47,8 +50,12 @@ onSnapshot(rootStore, (snapshot) => {
 
 const StoreContext = createContext(rootStore);
 
-export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  return <StoreContext.Provider value={rootStore}>{children}</StoreContext.Provider>;
+export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
+  return (
+    <StoreContext.Provider value={rootStore}>{children}</StoreContext.Provider>
+  );
 };
 
 export const useStores = () => useContext(StoreContext);
