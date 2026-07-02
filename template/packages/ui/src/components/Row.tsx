@@ -4,13 +4,19 @@ import { View, StyleSheet, StyleProp, ViewStyle } from 'react-native';
 interface RowProps {
   children: React.ReactNode;
   alignItems?: 'flex-start' | 'flex-end' | 'center' | 'stretch' | 'baseline';
-  justifyContent?: 'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around' | 'space-evenly';
+  justifyContent?:
+    | 'flex-start'
+    | 'flex-end'
+    | 'center'
+    | 'space-between'
+    | 'space-around'
+    | 'space-evenly';
   gap?: number;
   wrap?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
-export const Row = memo<RowProps>(function Row({
+export const Row = memo<RowProps>(function ({
   children,
   alignItems = 'stretch',
   justifyContent = 'flex-start',
@@ -21,7 +27,12 @@ export const Row = memo<RowProps>(function Row({
   const dynamicStyle = useMemo(
     () => [
       styles.row,
-      { alignItems, justifyContent, gap, flexWrap: wrap ? 'wrap' : 'nowrap' } as ViewStyle,
+      {
+        alignItems,
+        justifyContent,
+        gap,
+        flexWrap: wrap ? 'wrap' : 'nowrap',
+      } as ViewStyle,
       style,
     ],
     [alignItems, justifyContent, gap, wrap, style],

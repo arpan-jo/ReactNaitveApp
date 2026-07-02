@@ -6,11 +6,17 @@ interface ColProps {
   span?: number; // 1–12 (12-column grid)
   flex?: number | string;
   alignItems?: 'flex-start' | 'flex-end' | 'center' | 'stretch' | 'baseline';
-  justifyContent?: 'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around' | 'space-evenly';
+  justifyContent?:
+    | 'flex-start'
+    | 'flex-end'
+    | 'center'
+    | 'space-between'
+    | 'space-around'
+    | 'space-evenly';
   style?: StyleProp<ViewStyle>;
 }
 
-export const Col = memo<ColProps>(function Col({
+export const Col = memo<ColProps>(function ({
   children,
   span,
   flex,
@@ -25,7 +31,7 @@ export const Col = memo<ColProps>(function Col({
         alignItems,
         justifyContent,
         width: span ? `${(span / 12) * 100}%` : undefined,
-        flex: flex !== undefined ? (flex as any) : (span ? undefined : 1),
+        flex: flex !== undefined ? (flex as any) : span ? undefined : 1,
       } as ViewStyle,
       style,
     ],

@@ -1,7 +1,24 @@
 import React, { memo, useState, useCallback, useMemo } from 'react';
-import { StyleSheet, View, Pressable, Platform, StyleProp, ViewStyle, TextStyle } from 'react-native';
-import { TextInput, HelperText, Portal, Dialog, Button, useTheme } from 'react-native-paper';
-import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
+import {
+  StyleSheet,
+  View,
+  Pressable,
+  Platform,
+  StyleProp,
+  ViewStyle,
+  TextStyle,
+} from 'react-native';
+import {
+  TextInput,
+  HelperText,
+  Portal,
+  Dialog,
+  Button,
+  useTheme,
+} from 'react-native-paper';
+import DateTimePicker, {
+  DateTimePickerEvent,
+} from '@react-native-community/datetimepicker';
 import { fontFamilies } from '../theme/typography';
 
 export interface CustomDatePickerProps {
@@ -19,7 +36,7 @@ export interface CustomDatePickerProps {
   inputStyle?: StyleProp<TextStyle>;
 }
 
-export const CustomDatePicker = memo<CustomDatePickerProps>(function CustomDatePicker({
+export const CustomDatePicker = memo<CustomDatePickerProps>(function ({
   label,
   value,
   onChange,
@@ -45,9 +62,15 @@ export const CustomDatePicker = memo<CustomDatePickerProps>(function CustomDateP
     if (mode === 'date') {
       return value.toLocaleDateString();
     } else if (mode === 'time') {
-      return value.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      return value.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+      });
     } else {
-      return `${value.toLocaleDateString()} ${value.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+      return `${value.toLocaleDateString()} ${value.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+      })}`;
     }
   }, [value, mode, formatString]);
 
@@ -68,14 +91,17 @@ export const CustomDatePicker = memo<CustomDatePickerProps>(function CustomDateP
         onChange?.(selectedDate);
       }
     },
-    [onChange]
+    [onChange],
   );
 
-  const handleIosChange = useCallback((_event: DateTimePickerEvent, selectedDate?: Date) => {
-    if (selectedDate) {
-      setTempDate(selectedDate);
-    }
-  }, []);
+  const handleIosChange = useCallback(
+    (_event: DateTimePickerEvent, selectedDate?: Date) => {
+      if (selectedDate) {
+        setTempDate(selectedDate);
+      }
+    },
+    [],
+  );
 
   const handleIosConfirm = useCallback(() => {
     if (tempDate) {
@@ -126,7 +152,17 @@ export const CustomDatePicker = memo<CustomDatePickerProps>(function CustomDateP
       {/* iOS Picker Dialog */}
       {Platform.OS === 'ios' && (
         <Portal>
-          <Dialog visible={showIosDialog} onDismiss={handleIosCancel} style={[styles.dialog, { backgroundColor: theme.colors?.elevation?.level3 || theme.colors?.surface }]}>
+          <Dialog
+            visible={showIosDialog}
+            onDismiss={handleIosCancel}
+            style={[
+              styles.dialog,
+              {
+                backgroundColor:
+                  theme.colors?.elevation?.level3 || theme.colors?.surface,
+              },
+            ]}
+          >
             <Dialog.Title style={styles.dialogTitle}>{label}</Dialog.Title>
             <Dialog.Content style={styles.dialogContent}>
               <DateTimePicker

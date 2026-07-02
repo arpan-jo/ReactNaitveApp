@@ -1,5 +1,10 @@
-import React from 'react';
-import { createDrawerNavigator, DrawerContentComponentProps, DrawerContentScrollView, DrawerItemList } from '@react-navigation/drawer';
+import React, { useCallback } from 'react';
+import {
+  createDrawerNavigator,
+  DrawerContentComponentProps,
+  DrawerContentScrollView,
+  DrawerItemList,
+} from '@react-navigation/drawer';
 import TabNavigator from './TabNavigator';
 import ProfileScreen from '../screens/profile/ProfileScreen';
 import SettingsScreen from '../screens/settings/SettingsScreen';
@@ -25,7 +30,10 @@ const CustomDrawerContent = observer((props: DrawerContentComponentProps) => {
   const theme = useTheme();
 
   return (
-    <DrawerContentScrollView {...props} contentContainerStyle={styles.scrollContainer}>
+    <DrawerContentScrollView
+      {...props}
+      contentContainerStyle={styles.scrollContainer}
+    >
       <View style={styles.header}>
         <Avatar.Text
           label={authStore.user?.name.substring(0, 2).toUpperCase() || 'US'}
@@ -62,9 +70,24 @@ export const DrawerNavigator = () => {
   const { t } = useTranslation();
   const theme = useTheme();
 
+  const renderHomeIcon = useCallback(
+    ({ color, size }) => <Icon name="home-outline" color={color} size={size} />,
+    [],
+  );
+  const renderProfileIcon = useCallback(
+    ({ color, size }) => (
+      <Icon name="account-outline" color={color} size={size} />
+    ),
+    [],
+  );
+  const renderSettingsIcon = useCallback(
+    ({ color, size }) => <Icon name="cog-outline" color={color} size={size} />,
+    [],
+  );
+
   return (
     <Drawer.Navigator
-      drawerContent={(props) => <CustomDrawerContent {...props} />}
+      drawerContent={CustomDrawerContent}
       screenOptions={{
         headerShown: false,
         drawerActiveTintColor: theme.colors.primary,
@@ -81,7 +104,7 @@ export const DrawerNavigator = () => {
         component={TabNavigator}
         options={{
           drawerLabel: t('home.title'),
-          drawerIcon: ({ color, size }) => <Icon name="home-outline" color={color} size={size} />,
+          drawerIcon: renderHomeIcon,
         }}
       />
       <Drawer.Screen
@@ -89,7 +112,7 @@ export const DrawerNavigator = () => {
         component={ProfileScreen}
         options={{
           drawerLabel: t('profile.title'),
-          drawerIcon: ({ color, size }) => <Icon name="account-outline" color={color} size={size} />,
+          drawerIcon: renderProfileIcon,
         }}
       />
       <Drawer.Screen
@@ -97,7 +120,7 @@ export const DrawerNavigator = () => {
         component={SettingsScreen}
         options={{
           drawerLabel: t('settings.title'),
-          drawerIcon: ({ color, size }) => <Icon name="cog-outline" color={color} size={size} />,
+          drawerIcon: renderSettingsIcon,
         }}
       />
     </Drawer.Navigator>

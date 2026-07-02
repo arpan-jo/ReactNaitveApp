@@ -9,7 +9,7 @@ interface CustomAvatarProps {
   style?: ViewStyle;
 }
 
-export const CustomAvatar = memo<CustomAvatarProps>(function CustomAvatar({
+export const CustomAvatar = memo<CustomAvatarProps>(function ({
   type = 'text',
   value,
   size = 40,
@@ -17,11 +17,25 @@ export const CustomAvatar = memo<CustomAvatarProps>(function CustomAvatar({
 }) {
   switch (type) {
     case 'image':
-      return <Avatar.Image source={{ uri: value }} size={size} style={[styles.avatar, style]} />;
+      return (
+        <Avatar.Image
+          source={{ uri: value }}
+          size={size}
+          style={[styles.avatar, style]}
+        />
+      );
     case 'icon':
-      return <Avatar.Icon icon={value} size={size} style={[styles.avatar, style]} />;
+      return (
+        <Avatar.Icon icon={value} size={size} style={[styles.avatar, style]} />
+      );
     default:
-      return <Avatar.Text label={value.substring(0, 2).toUpperCase()} size={size} style={[styles.avatar, style]} />;
+      return (
+        <Avatar.Text
+          label={value.substring(0, 2).toUpperCase()}
+          size={size}
+          style={[styles.avatar, style]}
+        />
+      );
   }
 });
 

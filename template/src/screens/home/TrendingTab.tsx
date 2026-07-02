@@ -34,47 +34,43 @@ export const TrendingTab = observer(() => {
   const trendingItems = useMemo(
     () =>
       TRENDING.map((item, index) => (
-        <Surface
-          key={item.id}
-          style={[styles.card, { backgroundColor: theme.colors.surface }]}
-          elevation={1}
-        >
-          <View style={[styles.rank, { backgroundColor: theme.colors.primaryContainer }]}>
-            <Text style={[styles.rankText, { color: theme.colors.primary }]}>
-              {index + 1}
-            </Text>
-          </View>
+        (() => {
+          const surfaceStyle = [styles.card, { backgroundColor: theme.colors.surface }];
+          const rankStyle = [styles.rank, { backgroundColor: theme.colors.primaryContainer }];
+          const rankTextStyle = [styles.rankText, { color: theme.colors.primary }];
+          const titleStyle = [styles.title, { color: theme.colors.onSurface }];
+          const categoryStyle = { color: theme.colors.onSurfaceVariant, fontFamily: fontFamilies.medium };
+          const viewsStyle = { color: theme.colors.onSurfaceVariant, marginLeft: 3, fontFamily: fontFamilies.medium };
+          const dotStyle = [styles.dot, { backgroundColor: theme.colors.outlineVariant }];
 
-          <View style={styles.iconWrapper}>
-            <Icon name={item.icon} size={22} color={theme.colors.primary} />
-          </View>
+          return (
+            <Surface key={item.id} style={surfaceStyle} elevation={1}>
+              <View style={rankStyle}>
+                <Text style={rankTextStyle}>{index + 1}</Text>
+              </View>
 
-          <View style={styles.textWrapper}>
-            <Text
-              variant="titleSmall"
-              style={[styles.title, { color: theme.colors.onSurface }]}
-              numberOfLines={2}
-            >
-              {item.title}
-            </Text>
-            <View style={styles.meta}>
-              <Text
-                variant="labelSmall"
-                style={{ color: theme.colors.onSurfaceVariant, fontFamily: fontFamilies.medium }}
-              >
-                {item.category}
-              </Text>
-              <View style={[styles.dot, { backgroundColor: theme.colors.outlineVariant }]} />
-              <Icon name="eye-outline" size={12} color={theme.colors.onSurfaceVariant} />
-              <Text
-                variant="labelSmall"
-                style={{ color: theme.colors.onSurfaceVariant, marginLeft: 3, fontFamily: fontFamilies.medium }}
-              >
-                {item.views}
-              </Text>
-            </View>
-          </View>
-        </Surface>
+              <View style={styles.iconWrapper}>
+                <Icon name={item.icon} size={22} color={theme.colors.primary} />
+              </View>
+
+              <View style={styles.textWrapper}>
+                <Text variant="titleSmall" style={titleStyle} numberOfLines={2}>
+                  {item.title}
+                </Text>
+                <View style={styles.meta}>
+                  <Text variant="labelSmall" style={categoryStyle}>
+                    {item.category}
+                  </Text>
+                  <View style={dotStyle} />
+                  <Icon name="eye-outline" size={12} color={theme.colors.onSurfaceVariant} />
+                  <Text variant="labelSmall" style={viewsStyle}>
+                    {item.views}
+                  </Text>
+                </View>
+              </View>
+            </Surface>
+          );
+        })()
       )),
     [theme],
   );

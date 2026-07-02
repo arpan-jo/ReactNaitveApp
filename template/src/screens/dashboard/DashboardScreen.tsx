@@ -51,19 +51,54 @@ export const DashboardScreen = observer(() => {
   const [showBottomSheet, setShowBottomSheet] = useState(false);
   const [selectedPriority, setSelectedPriority] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
-  const [pickedFile, setPickedFile] = useState<{ uri: string; name: string } | null>(null);
-  const { view: viewDoc, isDownloading, progress, error: viewerError } = useDocumentViewer();
+  const [pickedFile, setPickedFile] = useState<{
+    uri: string;
+    name: string;
+  } | null>(null);
+  const {
+    view: viewDoc,
+    isDownloading,
+    progress,
+    error: viewerError,
+  } = useDocumentViewer();
 
-  const handleOpenDrawer = useCallback(() => navigation.openDrawer(), [navigation]);
-  const handleSwitchChange = useCallback((val: boolean) => setSwitchValue(val), []);
+  const handleOpenDrawer = useCallback(
+    () => navigation.openDrawer(),
+    [navigation],
+  );
+  const handleSwitchChange = useCallback(
+    (val: boolean) => setSwitchValue(val),
+    [],
+  );
   const handleOpenSheet = useCallback(() => setShowBottomSheet(true), []);
   const handleCloseSheet = useCallback(() => setShowBottomSheet(false), []);
-  const handlePriorityChange = useCallback((val: string) => setSelectedPriority(val), []);
-  const handleCategoryChange = useCallback((val: string) => setSelectedCategory(val), []);
+  const handlePriorityChange = useCallback(
+    (val: string) => setSelectedPriority(val),
+    [],
+  );
+  const handleCategoryChange = useCallback(
+    (val: string) => setSelectedCategory(val),
+    [],
+  );
 
   const containerStyle = useMemo(
     () => [styles.container, { backgroundColor: theme.colors.background }],
     [theme.colors.background],
+  );
+
+  const titleStyleThemed = useMemo(
+    () => [styles.title, { color: theme.colors.onSurface }],
+    [theme.colors.onSurface],
+  );
+
+  const subtitleStyleThemed = useMemo(
+    () => [styles.subtitle, { color: theme.colors.onSurface }],
+    [theme.colors.onSurface],
+  );
+
+  const errorTextStyle = useMemo(
+    () => [{ color: theme.colors.error, marginVertical: 8 }],
+    [theme.colors.error],
   );
 
   return (
@@ -74,10 +109,7 @@ export const DashboardScreen = observer(() => {
       />
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <Text
-          variant="headlineSmall"
-          style={[styles.title, { color: theme.colors.onSurface }]}
-        >
+        <Text variant="headlineSmall" style={titleStyleThemed}>
           {t('dashboard.stats')}
         </Text>
 
@@ -95,10 +127,7 @@ export const DashboardScreen = observer(() => {
           </View>
         </CustomCard>
 
-        <Text
-          variant="titleLarge"
-          style={[styles.subtitle, { color: theme.colors.onSurface }]}
-        >
+        <Text variant="titleLarge" style={subtitleStyleThemed}>
           {t('dashboard.interactiveDemo')}
         </Text>
 
@@ -124,31 +153,22 @@ export const DashboardScreen = observer(() => {
         />
 
         {/* Grid System Demonstration */}
-        <Text
-          variant="titleMedium"
-          style={[styles.subtitle, { marginTop: 16 }]}
-        >
+        <Text variant="titleMedium" style={[subtitleStyleThemed, styles.mt16]}>
           Grid System (Row & Col Demo)
         </Text>
-        <Row gap={12} style={{ marginBottom: 8 }}>
+        <Row gap={12} style={styles.mb8}>
           <Col>
-            <Card style={{ padding: 12 }}>
+            <Card style={styles.cardPadding12}>
               <Text variant="labelMedium">Col 1 (flex:1)</Text>
-              <Text
-                variant="titleMedium"
-                style={{ fontFamily: fontFamilies.bold, marginTop: 4 }}
-              >
+              <Text variant="titleMedium" style={styles.boldWithMt4}>
                 Left Block
               </Text>
             </Card>
           </Col>
           <Col>
-            <Card style={{ padding: 12 }}>
+            <Card style={styles.cardPadding12}>
               <Text variant="labelMedium">Col 2 (flex:1)</Text>
-              <Text
-                variant="titleMedium"
-                style={{ fontFamily: fontFamilies.bold, marginTop: 4 }}
-              >
+              <Text variant="titleMedium" style={styles.boldWithMt4}>
                 Right Block
               </Text>
             </Card>
@@ -174,10 +194,7 @@ export const DashboardScreen = observer(() => {
         </View>
 
         {/* Custom Dropdown Demo */}
-        <Text
-          variant="titleMedium"
-          style={[styles.subtitle, { marginTop: 16 }]}
-        >
+        <Text variant="titleMedium" style={[subtitleStyleThemed, styles.mt16]}>
           Dropdown Select
         </Text>
         <CustomDropdown
@@ -196,30 +213,29 @@ export const DashboardScreen = observer(() => {
         />
 
         {/* Custom File Picker & Document Viewer Demo */}
-        <Text
-          variant="titleMedium"
-          style={[styles.subtitle, { marginTop: 16 }]}
-        >
+        <Text variant="titleMedium" style={[subtitleStyleThemed, styles.mt16]}>
           Document Viewer & Upload Demonstration
         </Text>
-        
+
         {/* Progress indicator during remote viewing download */}
         {isDownloading && (
-          <View style={{ marginVertical: 8 }}>
-            <Text variant="bodySmall">Downloading document... {Math.round(progress * 100)}%</Text>
-            <CustomProgressBar progress={progress} style={{ marginTop: 4 }} />
+          <View style={styles.mv8}>
+            <Text variant="bodySmall">
+              Downloading document... {Math.round(progress * 100)}%
+            </Text>
+            <CustomProgressBar progress={progress} style={styles.mt4} />
           </View>
         )}
 
         {viewerError && (
-          <Text style={{ color: theme.colors.error, marginVertical: 8 }}>
+          <Text style={errorTextStyle}>
             Error opening document: {viewerError}
           </Text>
         )}
 
         <CustomFilePicker
           label="Pick a PDF or Image to Preview"
-          onFilePicked={(files) => {
+          onFilePicked={files => {
             console.log('Picked files:', files);
             if (files.length > 0) {
               setPickedFile({ uri: files[0].uri, name: files[0].name });
@@ -231,8 +247,11 @@ export const DashboardScreen = observer(() => {
         />
 
         {/* List of files to demonstrate programmatic viewing */}
-        <Card style={[styles.card, { marginVertical: 8 }]} mode="contained">
-          <Card.Title title="Available Documents (Click item to preview)" titleStyle={{ fontFamily: fontFamilies.semibold, fontSize: 14 }} />
+        <Card style={[styles.card, styles.mv8]} mode="contained">
+          <Card.Title
+            title="Available Documents (Click item to preview)"
+            titleStyle={styles.cardTitle}
+          />
           <Card.Content>
             {/* Clickable Remote File */}
             <CustomListItem
@@ -245,7 +264,7 @@ export const DashboardScreen = observer(() => {
                   uri: 'https://www.africau.edu/images/default/sample.pdf',
                   filename: 'sample.pdf',
                   title: 'Remote Sample PDF',
-                }).catch((err) => console.warn(err));
+                }).catch(err => console.warn(err));
               }}
             />
 
@@ -261,7 +280,7 @@ export const DashboardScreen = observer(() => {
                     uri: pickedFile.uri,
                     filename: pickedFile.name,
                     title: pickedFile.name,
-                  }).catch((err) => console.warn(err));
+                  }).catch(err => console.warn(err));
                 }}
               />
             )}
@@ -269,10 +288,7 @@ export const DashboardScreen = observer(() => {
         </Card>
 
         {/* Download Demo */}
-        <Text
-          variant="titleMedium"
-          style={[styles.subtitle, { marginTop: 16 }]}
-        >
+        <Text variant="titleMedium" style={[subtitleStyleThemed, styles.mt16]}>
           File Download
         </Text>
         {/* Replace the URL with your actual download endpoint */}
@@ -297,10 +313,7 @@ export const DashboardScreen = observer(() => {
         </CustomButton>
 
         {/* Custom Bottom Sheet */}
-        <CustomBottomSheet
-          visible={showBottomSheet}
-          onClose={handleCloseSheet}
-        >
+        <CustomBottomSheet visible={showBottomSheet} onClose={handleCloseSheet}>
           <View style={styles.sheetContent}>
             <Text
               variant="titleLarge"
@@ -310,7 +323,10 @@ export const DashboardScreen = observer(() => {
             </Text>
             <Text
               variant="bodyMedium"
-              style={[styles.sheetDesc, { color: theme.colors.onSurfaceVariant }]}
+              style={[
+                styles.sheetDesc,
+                { color: theme.colors.onSurfaceVariant },
+              ]}
             >
               This slide-up container is implemented using standard modal
               overlays, preserving system memory. You can place any list or form
@@ -383,6 +399,29 @@ const styles = StyleSheet.create({
     fontFamily: fontFamilies.regular,
     marginBottom: 20,
     lineHeight: 20,
+  },
+  mt16: {
+    marginTop: 16,
+  },
+  mb8: {
+    marginBottom: 8,
+  },
+  cardPadding12: {
+    padding: 12,
+  },
+  boldWithMt4: {
+    fontFamily: fontFamilies.bold,
+    marginTop: 4,
+  },
+  mv8: {
+    marginVertical: 8,
+  },
+  cardTitle: {
+    fontFamily: fontFamilies.semibold,
+    fontSize: 14,
+  },
+  mt4: {
+    marginTop: 4,
   },
 });
 

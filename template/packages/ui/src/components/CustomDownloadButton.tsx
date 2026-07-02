@@ -1,6 +1,12 @@
 import React, { memo, useEffect, useRef } from 'react';
 import { StyleSheet, View, StyleProp, ViewStyle } from 'react-native';
-import { Button, ProgressBar, Text, useTheme, Surface } from 'react-native-paper';
+import {
+  Button,
+  ProgressBar,
+  Text,
+  useTheme,
+  Surface,
+} from 'react-native-paper';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useDownload, type DownloadConfig } from '@app/core';
 import { fontFamilies } from '../theme/typography';
@@ -24,13 +30,15 @@ interface CustomDownloadButtonProps {
 }
 
 const formatBytes = (bytes: number): string => {
-  if (bytes <= 0) { return '0 B'; }
+  if (bytes <= 0) {
+    return '0 B';
+  }
   const sizes = ['B', 'KB', 'MB', 'GB'];
   const i = Math.floor(Math.log(bytes) / Math.log(1024));
   return `${(bytes / Math.pow(1024, i)).toFixed(1)} ${sizes[i]}`;
 };
 
-export const CustomDownloadButton = memo<CustomDownloadButtonProps>(function CustomDownloadButton({
+export const CustomDownloadButton = memo<CustomDownloadButtonProps>(function ({
   url,
   filename,
   label = 'Download',
@@ -57,15 +65,23 @@ export const CustomDownloadButton = memo<CustomDownloadButtonProps>(function Cus
   // Stable refs so effects don't re-run when callbacks change identity
   const onSuccessRef = useRef(onSuccess);
   const onErrorRef = useRef(onError);
-  useEffect(() => { onSuccessRef.current = onSuccess; });
-  useEffect(() => { onErrorRef.current = onError; });
+  useEffect(() => {
+    onSuccessRef.current = onSuccess;
+  });
+  useEffect(() => {
+    onErrorRef.current = onError;
+  });
 
   useEffect(() => {
-    if (filePath) { onSuccessRef.current?.(filePath); }
+    if (filePath) {
+      onSuccessRef.current?.(filePath);
+    }
   }, [filePath]);
 
   useEffect(() => {
-    if (error) { onErrorRef.current?.(error); }
+    if (error) {
+      onErrorRef.current?.(error);
+    }
   }, [error]);
 
   const handleDownload = () => {
@@ -81,13 +97,19 @@ export const CustomDownloadButton = memo<CustomDownloadButtonProps>(function Cus
 
     return (
       <Surface
-        style={[styles.card, { backgroundColor: theme.colors.surfaceVariant }, style]}
+        style={[
+          styles.card,
+          { backgroundColor: theme.colors.surfaceVariant },
+          style,
+        ]}
         elevation={0}
       >
         <View style={styles.row}>
           <View style={styles.rowLeft}>
             <Icon name="download" size={18} color={theme.colors.primary} />
-            <Text style={[styles.label, { color: theme.colors.onSurfaceVariant }]}>
+            <Text
+              style={[styles.label, { color: theme.colors.onSurfaceVariant }]}
+            >
               Downloading...
             </Text>
           </View>
@@ -127,12 +149,25 @@ export const CustomDownloadButton = memo<CustomDownloadButtonProps>(function Cus
   if (filePath) {
     return (
       <Surface
-        style={[styles.card, { backgroundColor: theme.colors.secondaryContainer }, style]}
+        style={[
+          styles.card,
+          { backgroundColor: theme.colors.secondaryContainer },
+          style,
+        ]}
         elevation={0}
       >
         <View style={[styles.row, styles.statusRow]}>
-          <Icon name="check-circle-outline" size={20} color={theme.colors.secondary} />
-          <Text style={[styles.statusText, { color: theme.colors.onSecondaryContainer }]}>
+          <Icon
+            name="check-circle-outline"
+            size={20}
+            color={theme.colors.secondary}
+          />
+          <Text
+            style={[
+              styles.statusText,
+              { color: theme.colors.onSecondaryContainer },
+            ]}
+          >
             Download complete
           </Text>
         </View>
@@ -164,13 +199,24 @@ export const CustomDownloadButton = memo<CustomDownloadButtonProps>(function Cus
   if (error) {
     return (
       <Surface
-        style={[styles.card, { backgroundColor: theme.colors.errorContainer }, style]}
+        style={[
+          styles.card,
+          { backgroundColor: theme.colors.errorContainer },
+          style,
+        ]}
         elevation={0}
       >
         <View style={[styles.row, styles.statusRow]}>
-          <Icon name="alert-circle-outline" size={20} color={theme.colors.error} />
+          <Icon
+            name="alert-circle-outline"
+            size={20}
+            color={theme.colors.error}
+          />
           <Text
-            style={[styles.statusText, { color: theme.colors.onErrorContainer }]}
+            style={[
+              styles.statusText,
+              { color: theme.colors.onErrorContainer },
+            ]}
             numberOfLines={2}
           >
             {error}
@@ -192,7 +238,12 @@ export const CustomDownloadButton = memo<CustomDownloadButtonProps>(function Cus
 
   // ── Idle ─────────────────────────────────────────────────────────────────
   return (
-    <Button mode="outlined" icon="download" onPress={handleDownload} style={style}>
+    <Button
+      mode="outlined"
+      icon="download"
+      onPress={handleDownload}
+      style={style}
+    >
       {label}
     </Button>
   );

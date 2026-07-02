@@ -9,7 +9,7 @@ interface CustomBottomSheetProps {
   style?: ViewStyle;
 }
 
-export const CustomBottomSheet = memo<CustomBottomSheetProps>(function CustomBottomSheet({
+export const CustomBottomSheet = memo<CustomBottomSheetProps>(function ({
   visible,
   onClose,
   children,
@@ -26,8 +26,19 @@ export const CustomBottomSheet = memo<CustomBottomSheetProps>(function CustomBot
     >
       <View style={styles.backdrop}>
         <Pressable style={styles.dismissArea} onPress={onClose} />
-        <View style={[styles.sheet, { backgroundColor: theme.colors.surface }, style]}>
-          <View style={[styles.dragHandle, { backgroundColor: theme.colors.outlineVariant }]} />
+        <View
+          style={[
+            styles.sheet,
+            { backgroundColor: theme.colors.surface },
+            style,
+          ]}
+        >
+          <View
+            style={[
+              styles.dragHandle,
+              { backgroundColor: theme.colors.outlineVariant },
+            ]}
+          />
           {children}
         </View>
       </View>

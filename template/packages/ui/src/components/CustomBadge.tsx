@@ -10,7 +10,7 @@ interface CustomBadgeProps {
   style?: ViewStyle;
 }
 
-export const CustomBadge = memo<CustomBadgeProps>(function CustomBadge({
+export const CustomBadge = memo<CustomBadgeProps>(function ({
   children,
   visible = true,
   size = 20,

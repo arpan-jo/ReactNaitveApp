@@ -12,7 +12,7 @@ interface CustomHeaderProps {
   titleStyle?: TextStyle;
 }
 
-export const CustomHeader = memo<CustomHeaderProps>(function CustomHeader({
+export const CustomHeader = memo<CustomHeaderProps>(function ({
   title,
   subtitle,
   onBackPress,
@@ -34,13 +34,14 @@ export const CustomHeader = memo<CustomHeaderProps>(function CustomHeader({
           }
         />
       ) : (
-        <Appbar.Content
-          title={title}
-          titleStyle={[styles.title, titleStyle]}
-        />
+        <Appbar.Content title={title} titleStyle={[styles.title, titleStyle]} />
       )}
       {actions?.map((action, index) => (
-        <Appbar.Action key={index} icon={action.icon} onPress={action.onPress} />
+        <Appbar.Action
+          key={index}
+          icon={action.icon}
+          onPress={action.onPress}
+        />
       ))}
     </Appbar.Header>
   );

@@ -14,7 +14,7 @@ interface CustomCardProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export const CustomCard = memo<CustomCardProps>(function CustomCard({
+export const CustomCard = memo<CustomCardProps>(function ({
   title,
   subtitle,
   coverImage,
@@ -28,18 +28,29 @@ export const CustomCard = memo<CustomCardProps>(function CustomCard({
 
   return (
     <Card onPress={onPress} style={[styles.card, style]}>
-      {coverImage && <Card.Cover source={{ uri: coverImage }} style={styles.cover} />}
+      {coverImage && (
+        <Card.Cover source={{ uri: coverImage }} style={styles.cover} />
+      )}
       <Card.Content style={styles.content}>
-        <Text variant="titleLarge" style={[styles.title, { color: theme.colors.onSurface }]}>
+        <Text
+          variant="titleLarge"
+          style={[styles.title, { color: theme.colors.onSurface }]}
+        >
           {title}
         </Text>
         {subtitle && (
-          <Text variant="bodyMedium" style={[styles.subtitle, { color: theme.colors.onSurfaceVariant }]}>
+          <Text
+            variant="bodyMedium"
+            style={[styles.subtitle, { color: theme.colors.onSurfaceVariant }]}
+          >
             {subtitle}
           </Text>
         )}
         {content && (
-          <Text variant="bodyLarge" style={[styles.body, { color: theme.colors.onSurfaceVariant }]}>
+          <Text
+            variant="bodyLarge"
+            style={[styles.body, { color: theme.colors.onSurfaceVariant }]}
+          >
             {content}
           </Text>
         )}

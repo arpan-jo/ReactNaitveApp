@@ -1,5 +1,11 @@
 import React, { memo, useState, useCallback } from 'react';
-import { StyleSheet, View, StyleProp, ViewStyle, TextStyle } from 'react-native';
+import {
+  StyleSheet,
+  View,
+  StyleProp,
+  ViewStyle,
+  TextStyle,
+} from 'react-native';
 import { TextInput, HelperText } from 'react-native-paper';
 import { fontFamilies } from '../theme/typography';
 
@@ -20,7 +26,7 @@ interface CustomInputProps {
   disabled?: boolean;
 }
 
-export const CustomInput = memo<CustomInputProps>(function CustomInput({
+export const CustomInput = memo<CustomInputProps>(function ({
   label,
   value,
   onChangeText,
@@ -56,7 +62,13 @@ export const CustomInput = memo<CustomInputProps>(function CustomInput({
       return <TextInput.Icon icon={rightIcon} onPress={onRightIconPress} />;
     }
     return null;
-  }, [secureTextEntry, passwordVisible, rightIcon, onRightIconPress, togglePasswordVisibility]);
+  }, [
+    secureTextEntry,
+    passwordVisible,
+    rightIcon,
+    onRightIconPress,
+    togglePasswordVisibility,
+  ]);
 
   const leftAdornment = useCallback(
     () => (leftIcon ? <TextInput.Icon icon={leftIcon} /> : null),

@@ -10,7 +10,7 @@ interface CustomSearchbarProps {
   style?: ViewStyle;
 }
 
-export const CustomSearchbar = memo<CustomSearchbarProps>(function CustomSearchbar({
+export const CustomSearchbar = memo<CustomSearchbarProps>(function ({
   value,
   onChangeText,
   placeholder = 'Search...',

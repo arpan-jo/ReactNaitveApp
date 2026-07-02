@@ -14,7 +14,7 @@ interface CustomDialogProps {
   showCancel?: boolean;
 }
 
-export const CustomDialog = memo<CustomDialogProps>(function CustomDialog({
+export const CustomDialog = memo<CustomDialogProps>(function ({
   visible,
   title,
   message,

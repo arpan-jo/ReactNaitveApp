@@ -16,7 +16,7 @@ interface CustomButtonProps {
   textColor?: string;
 }
 
-export const CustomButton = memo<CustomButtonProps>(function CustomButton({
+export const CustomButton = memo<CustomButtonProps>(function ({
   mode = 'contained',
   onPress,
   loading = false,

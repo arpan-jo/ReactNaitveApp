@@ -14,7 +14,7 @@ interface CustomListItemProps {
   onPress?: () => void;
 }
 
-export const CustomListItem = memo<CustomListItemProps>(function CustomListItem({
+export const CustomListItem = memo<CustomListItemProps>(function ({
   title,
   description,
   leftIcon,
@@ -25,7 +25,8 @@ export const CustomListItem = memo<CustomListItemProps>(function CustomListItem(
   onPress,
 }) {
   const getLeftIcon = useCallback(
-    (props: any) => (leftIcon ? <List.Icon {...props} icon={leftIcon} /> : null),
+    (props: any) =>
+      leftIcon ? <List.Icon {...props} icon={leftIcon} /> : null,
     [leftIcon],
   );
 

@@ -10,7 +10,7 @@ interface CustomFABProps {
   disabled?: boolean;
 }
 
-export const CustomFAB = memo<CustomFABProps>(function CustomFAB({
+export const CustomFAB = memo<CustomFABProps>(function ({
   icon,
   onPress,
   label,

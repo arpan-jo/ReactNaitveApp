@@ -10,7 +10,7 @@ interface CustomLoaderProps {
   style?: ViewStyle;
 }
 
-export const CustomLoader = memo<CustomLoaderProps>(function CustomLoader({
+export const CustomLoader = memo<CustomLoaderProps>(function ({
   visible,
   message,
   isFullScreen = true,
@@ -22,7 +22,9 @@ export const CustomLoader = memo<CustomLoaderProps>(function CustomLoader({
     () => [
       isFullScreen ? styles.fullscreen : styles.inline,
       style,
-      { backgroundColor: isFullScreen ? 'rgba(0,0,0,0.4)' : 'transparent' } as ViewStyle,
+      {
+        backgroundColor: isFullScreen ? 'rgba(0,0,0,0.4)' : 'transparent',
+      } as ViewStyle,
     ],
     [isFullScreen, style],
   );
@@ -32,7 +34,9 @@ export const CustomLoader = memo<CustomLoaderProps>(function CustomLoader({
     [theme.colors.elevation.level3],
   );
 
-  if (!visible) { return null; }
+  if (!visible) {
+    return null;
+  }
 
   const content = (
     <View style={backdropStyle}>

@@ -12,7 +12,7 @@ interface CustomChipProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export const CustomChip = memo<CustomChipProps>(function CustomChip({
+export const CustomChip = memo<CustomChipProps>(function ({
   children,
   selected = false,
   onPress,

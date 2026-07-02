@@ -9,7 +9,7 @@ interface CustomProgressBarProps {
   style?: ViewStyle;
 }
 
-export const CustomProgressBar = memo<CustomProgressBarProps>(function CustomProgressBar({
+export const CustomProgressBar = memo<CustomProgressBarProps>(function ({
   progress,
   label,
   style,

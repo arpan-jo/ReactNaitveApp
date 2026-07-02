@@ -1,7 +1,17 @@
 import React, { memo, useState, useCallback, useMemo } from 'react';
 import { StyleSheet, View, ViewStyle } from 'react-native';
-import { List, IconButton, useTheme, Button, HelperText } from 'react-native-paper';
-import { pick, errorCodes, isErrorWithCode } from '@react-native-documents/picker';
+import {
+  List,
+  IconButton,
+  useTheme,
+  Button,
+  HelperText,
+} from 'react-native-paper';
+import {
+  pick,
+  errorCodes,
+  isErrorWithCode,
+} from '@react-native-documents/picker';
 import { fontFamilies } from '../theme/typography';
 
 interface PickedFile {
@@ -20,13 +30,17 @@ interface CustomFilePickerProps {
 }
 
 const formatSize = (bytes?: number | null): string => {
-  if (!bytes) { return 'Unknown size'; }
+  if (!bytes) {
+    return 'Unknown size';
+  }
   const kb = bytes / 1024;
-  if (kb < 1024) { return `${kb.toFixed(1)} KB`; }
+  if (kb < 1024) {
+    return `${kb.toFixed(1)} KB`;
+  }
   return `${(kb / 1024).toFixed(1)} MB`;
 };
 
-export const CustomFilePicker = memo<CustomFilePickerProps>(function CustomFilePicker({
+export const CustomFilePicker = memo<CustomFilePickerProps>(function ({
   onFilePicked,
   allowMultiSelection = false,
   allowedTypes,
@@ -56,8 +70,12 @@ export const CustomFilePicker = memo<CustomFilePickerProps>(function CustomFileP
       setSelectedFiles(formatted);
       onFilePicked(formatted);
     } catch (err) {
-      if (isErrorWithCode(err) && err.code === errorCodes.OPERATION_CANCELED) { return; }
-      if (__DEV__) { console.warn('[CustomFilePicker] File pick failed:', err); }
+      if (isErrorWithCode(err) && err.code === errorCodes.OPERATION_CANCELED) {
+        return;
+      }
+      if (__DEV__) {
+        console.warn('[CustomFilePicker] File pick failed:', err);
+      }
       setPickError('Failed to pick file. Please try again.');
     }
   }, [allowMultiSelection, allowedTypes, onFilePicked]);
@@ -98,8 +116,12 @@ export const CustomFilePicker = memo<CustomFilePickerProps>(function CustomFileP
               key={index}
               title={file.name}
               description={formatSize(file.size)}
-              left={(props) => <List.Icon {...props} icon="file-document-outline" />}
-              right={(props) => (
+              // eslint-disable-next-line react/no-unstable-nested-components
+              left={props => (
+                <List.Icon {...props} icon="file-document-outline" />
+              )}
+              // eslint-disable-next-line react/no-unstable-nested-components
+              right={props => (
                 <IconButton
                   {...props}
                   icon="close-circle-outline"

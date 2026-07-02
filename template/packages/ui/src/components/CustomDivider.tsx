@@ -7,7 +7,7 @@ interface CustomDividerProps {
   marginVertical?: number;
 }
 
-export const CustomDivider = memo<CustomDividerProps>(function CustomDivider({
+export const CustomDivider = memo<CustomDividerProps>(function ({
   style,
   marginVertical = 12,
 }) {

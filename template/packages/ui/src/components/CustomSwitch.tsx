@@ -11,7 +11,7 @@ interface CustomSwitchProps {
   disabled?: boolean;
 }
 
-export const CustomSwitch = memo<CustomSwitchProps>(function CustomSwitch({
+export const CustomSwitch = memo<CustomSwitchProps>(function ({
   label,
   value,
   onValueChange,
@@ -22,14 +22,13 @@ export const CustomSwitch = memo<CustomSwitchProps>(function CustomSwitch({
 
   return (
     <View style={[styles.container, style]}>
-      <Text variant="bodyLarge" style={[styles.label, { color: theme.colors.onSurface }]}>
+      <Text
+        variant="bodyLarge"
+        style={[styles.label, { color: theme.colors.onSurface }]}
+      >
         {label}
       </Text>
-      <Switch
-        value={value}
-        onValueChange={onValueChange}
-        disabled={disabled}
-      />
+      <Switch value={value} onValueChange={onValueChange} disabled={disabled} />
     </View>
   );
 });
