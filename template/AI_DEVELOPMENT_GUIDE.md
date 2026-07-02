@@ -119,3 +119,11 @@ All code changes are automatically validated before entering the codebase. Alway
 *   **On `git commit`**: A pre-commit hook runs `lint-staged` which executes `eslint --fix` on staged files.
 *   **On `git push`**: A pre-push hook runs the full TypeScript build compilation check. Pushing is blocked if compilation fails.
 *   **On Pull Request / Merge**: A GitHub Actions workflow ([ci.yml](file:///home/arpan/react-native-template/template/.github/workflows/ci.yml)) validates the entire branch before permitting a merge.
+
+---
+
+## 🔒 5. Cryptography & Security Conventions
+All network API communication is encrypted and decrypted by default. Note the following runtime constraints:
+*   **Default API Encryption**: Global switches `IS_API_ENCRYPTION_ENABLED` and `IS_API_DECRYPTION_ENABLED` are set to `true` inside `apiClient.ts`.
+*   **Native Crypto Limitation**: The native Node.js `crypto` module is not available in the React Native Hermes runtime. Attempting to import `crypto` will fail at runtime.
+*   **Secure Random Number Generation (CSPRNG)**: Since `global.crypto.getRandomValues()` is missing by default in React Native, CryptoJS uses `Math.random()` for salt generation unless a polyfill is active. If cryptographically secure random values are required, you must install `react-native-get-random-values` and import it at the top of your `index.js` entry point.

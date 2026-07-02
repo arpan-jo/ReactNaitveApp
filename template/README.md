@@ -645,43 +645,48 @@ The template implements a robust cache manager in `packages/core/src/utils/offli
 
 ---
 
-## 🌐 API Networking (Axios & Optional Encryption)
+## 🌐 API Networking (Axios & Default Encryption)
 
 The Axios client wrapper in `packages/core/src/network/apiClient.ts` (exposed via `@app/core`) includes:
 - **Automatic Headers:** Injects authorization headers if `authStore.authToken` is populated.
 - **Auto Logout:** Automatically logs the user out if a request returns a `401 Unauthorized` status.
 - **Normalized Errors:** Normalizes network failures and handles request/response logging in `__DEV__` mode.
-- **Optional Payload Encryption (AES-256):** Transparently encrypts request bodies and decrypts response bodies.
+- **Default Payload Encryption (AES-256):** Transparently encrypts request bodies and decrypts response bodies.
 
-### Payload Encryption Toggles
+### Payload Encryption Toggles & Native Crypto Limitations
 
 Encryption is powered by `crypto-js` (fully functional on JS-only layers without native link bindings).
 
-1. **Global Toggles (Off by Default):**
-   In `packages/core/src/network/apiClient.ts`, you can configure the global switches:
-   ```typescript
-   export const IS_API_ENCRYPTION_ENABLED = false; // Turn on/off request encryption
-   export const IS_API_DECRYPTION_ENABLED = false; // Turn on/off response decryption
-   ```
+> [!WARNING]
+> In React Native, the native Node.js `crypto` module is not available, and JS engines (like Hermes) do not expose `global.crypto.getRandomValues()` by default. CryptoJS falls back to `Math.random()` to generate encryption salts if not polyfilled.
+> 
+> For cryptographically secure random number generation (CSPRNG), you must install `react-native-get-random-values` and import it at the top of your `index.js` entry point.
 
-2. **Per-Request Toggles:**
-   If you want to encrypt or decrypt data for specific endpoints only, pass `encrypt` or `decrypt` configs to your request:
-   ```typescript
-   // Send encrypted request body and decrypt the returned payload
-   const response = await apiClient.post('/submit-data', data, {
-     encrypt: true,
-     decrypt: true
-   });
-   ```
+1.  **Global Toggles (On by Default):**
+    In `packages/core/src/network/apiClient.ts`, requests and responses are encrypted/decrypted by default:
+    ```typescript
+    export const IS_API_ENCRYPTION_ENABLED = true; // Turn on/off request encryption
+    export const IS_API_DECRYPTION_ENABLED = true; // Turn on/off response decryption
+    ```
 
-3. **Encryption Standard:**
-   Encrypted request payloads are serialized to string, AES-encrypted, and wrapped in:
-   ```json
-   {
-     "payload": "U2FsdGVkX1+...encrypted..."
-   }
-   ```
-   A header of `X-Encrypted: true` is automatically injected into the request headers. If the server returns an encrypted payload (indicated by the `X-Encrypted: true` response header), the client will automatically decrypt it.
+2.  **Per-Request Toggles:**
+    If you want to bypass encryption or decryption for specific endpoints, pass `encrypt` or `decrypt` configs to your request:
+    ```typescript
+    // Send raw payload and bypass response decryption
+    const response = await apiClient.post('/submit-data', data, {
+      encrypt: false,
+      decrypt: false
+    });
+    ```
+
+3.  **Encryption Standard:**
+    Encrypted request payloads are serialized to string, AES-encrypted, and wrapped in:
+    ```json
+    {
+      "payload": "U2FsdGVkX1+...encrypted..."
+    }
+    ```
+    A header of `X-Encrypted: true` is automatically injected into the request headers. If the server returns an encrypted payload (indicated by the `X-Encrypted: true` response header), the client will automatically decrypt it.
 
 ---
 

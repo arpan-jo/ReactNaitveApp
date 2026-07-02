@@ -14,8 +14,8 @@ declare module 'axios' {
 const API_TIMEOUT = 10000;
 
 // Global encryption configuration toggles (developer can toggle these on/off)
-export const IS_API_ENCRYPTION_ENABLED = false; // Set to true to encrypt all requests by default
-export const IS_API_DECRYPTION_ENABLED = false; // Set to true to decrypt all responses by default
+export const IS_API_ENCRYPTION_ENABLED = true; // Set to true to encrypt all requests by default
+export const IS_API_DECRYPTION_ENABLED = true; // Set to true to decrypt all responses by default
 
 export const apiClient = axios.create({
   baseURL: API_URL || 'https://jsonplaceholder.typicode.com',
