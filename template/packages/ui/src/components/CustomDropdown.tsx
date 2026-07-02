@@ -65,7 +65,7 @@ export function CustomDropdown<T extends string = string>({
           trailingIcon={item.value === value ? 'check' : undefined}
         />
       )),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
     [items, value, onValueChange, theme.colors.primary],
   );
 

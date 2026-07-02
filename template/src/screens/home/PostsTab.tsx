@@ -9,24 +9,35 @@ import { CustomCard, CustomSearchbar, CustomFlatList } from '@app/ui';
 export const PostsTab = observer(() => {
   const theme = useTheme();
   const viewModel = useHomeViewModel();
+  const {
+    fetchPosts,
+    posts,
+    isLoading,
+    isRefreshing,
+    refreshPosts,
+    errorMessage,
+  } = viewModel;
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
-    viewModel.fetchPosts();
-  }, [viewModel.fetchPosts]);
+    fetchPosts();
+  }, [fetchPosts]);
 
-  const filteredPosts = viewModel.posts.filter(post =>
+  const filteredPosts = posts.filter(post =>
     post.title.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
-  const renderPostItem = useCallback<ListRenderItem<Post>>(({ item }) => (
-    <CustomCard
-      title={item.title}
-      subtitle={`Post #${item.id}`}
-      content={item.body}
-      style={styles.card}
-    />
-  ), []);
+  const renderPostItem = useCallback<ListRenderItem<Post>>(
+    ({ item }) => (
+      <CustomCard
+        title={item.title}
+        subtitle={`Post #${item.id}`}
+        content={item.body}
+        style={styles.card}
+      />
+    ),
+    [],
+  );
 
   const keyExtractor = useCallback((item: Post) => item.id.toString(), []);
 
@@ -42,18 +53,18 @@ export const PostsTab = observer(() => {
           value={searchQuery}
           onChangeText={setSearchQuery}
           placeholder="Search posts..."
-         />
+        />
       </View>
 
       <CustomFlatList
         data={filteredPosts}
         keyExtractor={keyExtractor}
         renderItem={renderPostItem}
-        loading={viewModel.isLoading}
-        refreshing={viewModel.isRefreshing}
-        onRefresh={viewModel.refreshPosts}
+        loading={isLoading}
+        refreshing={isRefreshing}
+        onRefresh={refreshPosts}
         contentContainerStyle={styles.listContent}
-        emptyText={viewModel.errorMessage ?? 'No posts found'}
+        emptyText={errorMessage ?? 'No posts found'}
       />
     </View>
   );

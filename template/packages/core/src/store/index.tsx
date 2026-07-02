@@ -38,10 +38,11 @@ if (rootStore.languageStore.language) {
 // Sync updates to MMKV automatically
 onSnapshot(rootStore, snapshot => {
   try {
+    // Intentionally exclude `toastStore` from persisted snapshot. Marking it
+    // with an eslint-disable-next-line comment prevents a lint error about an
+    // unused variable while keeping the destructuring clear.
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { toastStore, ...persistentSnapshot } = snapshot;
-    // Keep toastStore out of persistent snapshot but acknowledge variable to
-    // satisfy lint rules that prevent unused assignments.
-    void toastStore;
     storage.set(ROOT_STORAGE_KEY, JSON.stringify(persistentSnapshot));
   } catch (e) {
     console.warn('[RootStore] Failed to save snapshot to MMKV:', e);
