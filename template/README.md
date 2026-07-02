@@ -1003,3 +1003,6 @@ npx @react-native-community/cli@latest init MyNewApp --template /absolute/path/t
 4. **Start and Run:**
    - Run Android: `yarn android`
    - Run iOS: `yarn ios`
+ 
+<!-- using syncpack
+npx synpack set-semver axios 1.7.0 -->
