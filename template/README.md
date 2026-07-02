@@ -950,6 +950,23 @@ The project utilizes `react-native-dotenv` to manage environment configurations 
 3. **TypeScript Support**:
    Type declarations are registered in `env.d.ts` at the workspace root. When adding new environment variables, update `env.d.ts` to ensure full autocomplete and type safety.
 
+## 🔄 Merge Validation & CI Pipeline
+
+To maintain code standards, prevent runtime errors, and ensure type safety, the repository implements a dual-gate validation pipeline:
+
+### 1. Local Git Hook Validation (Husky & lint-staged)
+We utilize **Husky** and **lint-staged** to validate files locally before changes are pushed:
+*   **Pre-Commit Hook**: Runs `eslint --fix` on staged `.ts` and `.tsx` files. If there are unresolved lint/style issues, the commit is blocked.
+*   **Pre-Push Hook**: Runs the full compiler type check (`yarn tsc -p _tsconfig.json --noEmit`). If there are any compile errors, the push is blocked.
+
+### 2. Remote CI Gating (GitHub Actions)
+For every pull request and merge targeting `main`, `master`, or `develop`, a remote pipeline ([ci.yml](file:///home/arpan/react-native-template/template/.github/workflows/ci.yml)) automatically runs:
+1. Dependency installation checks with cached node modules.
+2. Code style validation (`yarn lint`).
+3. Strict type compilation verification (`yarn tsc -p _tsconfig.json --noEmit`).
+
+Branches cannot be merged if any pipeline step fails.
+
 ---
 
 ## ⚙️ Initializing a New Project

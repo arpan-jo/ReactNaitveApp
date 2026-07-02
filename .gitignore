@@ -1,0 +1,16 @@
+# Node
+node_modules/
+template/node_modules/
+
+# Local configuration files for linter/formatter in template development
+template/.eslintrc.js
+template/.prettierrc.js
+
+# OS files
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

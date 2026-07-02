@@ -104,7 +104,7 @@ Maintaining architectural separation ensures that clean-up and refactoring can b
 
 ## 🛠️ 4. Compiler & Static Checks verification
 
-Before committing code or concluding a session, always run the following terminal checks:
+All code changes are automatically validated before entering the codebase. Always test locally to avoid failing Git gates:
 
 1.  **Verify TypeScript Build**:
     ```bash
@@ -114,3 +114,8 @@ Before committing code or concluding a session, always run the following termina
     ```bash
     yarn lint
     ```
+
+### Automated Git Gates:
+*   **On `git commit`**: A pre-commit hook runs `lint-staged` which executes `eslint --fix` on staged files.
+*   **On `git push`**: A pre-push hook runs the full TypeScript build compilation check. Pushing is blocked if compilation fails.
+*   **On Pull Request / Merge**: A GitHub Actions workflow ([ci.yml](file:///home/arpan/react-native-template/template/.github/workflows/ci.yml)) validates the entire branch before permitting a merge.
