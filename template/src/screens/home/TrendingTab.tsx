@@ -14,12 +14,48 @@ interface TrendingItem {
 }
 
 const TRENDING: TrendingItem[] = [
-  { id: 1, title: 'React Native 0.85 Released', category: 'Mobile Dev', views: '12.4K', icon: 'cellphone' },
-  { id: 2, title: 'MobX State Tree Best Practices', category: 'State Management', views: '8.1K', icon: 'state-machine' },
-  { id: 3, title: 'React Navigation v7 Deep Dive', category: 'Navigation', views: '6.7K', icon: 'routes' },
-  { id: 4, title: 'Building Offline-First Apps', category: 'Architecture', views: '5.2K', icon: 'cloud-off-outline' },
-  { id: 5, title: 'Hermes Engine Performance Tips', category: 'Performance', views: '4.9K', icon: 'lightning-bolt' },
-  { id: 6, title: 'react-native-mmkv vs AsyncStorage', category: 'Storage', views: '3.8K', icon: 'database' },
+  {
+    id: 1,
+    title: 'React Native 0.85 Released',
+    category: 'Mobile Dev',
+    views: '12.4K',
+    icon: 'cellphone',
+  },
+  {
+    id: 2,
+    title: 'MobX State Tree Best Practices',
+    category: 'State Management',
+    views: '8.1K',
+    icon: 'state-machine',
+  },
+  {
+    id: 3,
+    title: 'React Navigation v7 Deep Dive',
+    category: 'Navigation',
+    views: '6.7K',
+    icon: 'routes',
+  },
+  {
+    id: 4,
+    title: 'Building Offline-First Apps',
+    category: 'Architecture',
+    views: '5.2K',
+    icon: 'cloud-off-outline',
+  },
+  {
+    id: 5,
+    title: 'Hermes Engine Performance Tips',
+    category: 'Performance',
+    views: '4.9K',
+    icon: 'lightning-bolt',
+  },
+  {
+    id: 6,
+    title: 'react-native-mmkv vs AsyncStorage',
+    category: 'Storage',
+    views: '3.8K',
+    icon: 'database',
+  },
 ];
 
 export const TrendingTab = observer(() => {
@@ -33,15 +69,34 @@ export const TrendingTab = observer(() => {
   // TRENDING is static — only recompute rendered items when theme changes
   const trendingItems = useMemo(
     () =>
-      TRENDING.map((item, index) => (
+      TRENDING.map((item, index) =>
         (() => {
-          const surfaceStyle = [styles.card, { backgroundColor: theme.colors.surface }];
-          const rankStyle = [styles.rank, { backgroundColor: theme.colors.primaryContainer }];
-          const rankTextStyle = [styles.rankText, { color: theme.colors.primary }];
+          const surfaceStyle = [
+            styles.card,
+            { backgroundColor: theme.colors.surface },
+          ];
+          const rankStyle = [
+            styles.rank,
+            { backgroundColor: theme.colors.primaryContainer },
+          ];
+          const rankTextStyle = [
+            styles.rankText,
+            { color: theme.colors.primary },
+          ];
           const titleStyle = [styles.title, { color: theme.colors.onSurface }];
-          const categoryStyle = { color: theme.colors.onSurfaceVariant, fontFamily: fontFamilies.medium };
-          const viewsStyle = { color: theme.colors.onSurfaceVariant, marginLeft: 3, fontFamily: fontFamilies.medium };
-          const dotStyle = [styles.dot, { backgroundColor: theme.colors.outlineVariant }];
+          const categoryStyle = {
+            color: theme.colors.onSurfaceVariant,
+            fontFamily: fontFamilies.medium,
+          };
+          const viewsStyle = {
+            color: theme.colors.onSurfaceVariant,
+            marginLeft: 3,
+            fontFamily: fontFamilies.medium,
+          };
+          const dotStyle = [
+            styles.dot,
+            { backgroundColor: theme.colors.outlineVariant },
+          ];
 
           return (
             <Surface key={item.id} style={surfaceStyle} elevation={1}>
@@ -62,7 +117,11 @@ export const TrendingTab = observer(() => {
                     {item.category}
                   </Text>
                   <View style={dotStyle} />
-                  <Icon name="eye-outline" size={12} color={theme.colors.onSurfaceVariant} />
+                  <Icon
+                    name="eye-outline"
+                    size={12}
+                    color={theme.colors.onSurfaceVariant}
+                  />
                   <Text variant="labelSmall" style={viewsStyle}>
                     {item.views}
                   </Text>
@@ -70,8 +129,8 @@ export const TrendingTab = observer(() => {
               </View>
             </Surface>
           );
-        })()
-      )),
+        })(),
+      ),
     [theme],
   );
 
